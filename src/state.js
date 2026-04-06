@@ -1,12 +1,30 @@
 // state.js
-const AppManager = (() => {
+export const AppManager = (() => {
   const projectLibrary = [];
+
+  function saveProjects(projects) {
+    localStorage.setItem("projects", JSON.stringify(projects));
+  }
+
+  const checkInboxObjectCreation = () => {
+    const inbox = projectLibrary.find((project) => project.id === "inbox-01");
+
+    if (!inbox) {
+      const obj = {
+        title: "Inbox",
+        id: "inbox-01",
+        taskArray: [],
+      };
+
+      projectLibrary.push(obj);
+    }
+  };
 
   const getProjectLibrary = () => [...projectLibrary];
 
   const getTask = (taskID, projectID) => {
     const targetProject = projectLibrary.find(
-      (project) => projectID === project.id,
+      (project) => projectID === project.id
     );
     if (!targetProject) {
       return console.warn(
@@ -15,7 +33,7 @@ const AppManager = (() => {
     }
 
     const targetTask = targetProject.taskArray.find(
-      (task) => taskID === task.id,
+      (task) => taskID === task.id
     );
 
     return { ...targetTask };
@@ -37,7 +55,7 @@ const AppManager = (() => {
 
   const addTaskToProject = (projectID, task) => {
     const targetProject = projectLibrary.find(
-      (project) => projectID === project.id,
+      (project) => projectID === project.id
     );
     if (!targetProject) {
       return console.warn(
@@ -50,16 +68,9 @@ const AppManager = (() => {
     task.projectID = targetProject.id; //add ProjectID to task to associate it with its parent
   };
 
-  const testTask = createTask(
-    "task item",
-    "task description",
-    "dueDate",
-    "priority",
-  );
-
   const deleteTask = (taskID, projectID) => {
     const targetProject = projectLibrary.find(
-      (project) => projectID === project.id,
+      (project) => projectID === project.id
     );
 
     if (!targetProject) {
@@ -69,7 +80,7 @@ const AppManager = (() => {
     }
 
     const targetTask = targetProject.taskArray.find(
-      (task) => taskID === task.id,
+      (task) => taskID === task.id
     );
 
     if (!targetTask) {
@@ -79,7 +90,7 @@ const AppManager = (() => {
     }
 
     const taskIndex = targetProject.taskArray.find(
-      (task) => taskID === task.id,
+      (task) => taskID === task.id
     );
 
     targetProject.taskArray.splice(taskIndex, 1);
@@ -92,11 +103,11 @@ const AppManager = (() => {
     if (!targetProject) return console.warn("No project found");
 
     const taskIndex = targetProject.taskArray.indexOf(
-      (task) => taskID === task.id,
+      (task) => taskID === task.id
     );
     if (!targetTask) return console.warn("No task found");
     const targetTask = targetProject.taskArray.find(
-      (task) => taskID === task.id,
+      (task) => taskID === task.id
     );
 
     targetProject.taskArray[taskIndex] = {
@@ -109,34 +120,57 @@ const AppManager = (() => {
 
   const changeCompletedStatus = (taskID, projectID, status) => {
     const targetProject = projectLibrary.find(
-      (project) => projectID === project.id,
+      (project) => projectID === project.id
     );
     if (!targetProject) return console.warn("No project found");
 
     const targetTask = targetProject.taskArray.find(
-      (task) => taskID === task.id,
+      (task) => taskID === task.id
     );
 
     if (!targetTask) return console.warn("No task found");
 
-    targetTask.isCompleted = Boolean(status);
+    targetTask.isCompleted = status;
   };
 
-  const form = document.getElementById("todo-form");
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const data = new FormData(form);
-
-    const newTask = createTask(
-      data.get("title"),
-      data.get("description"),
-      data.get("dueDate"),
-      data.get("priority"),
+  const transferTask = (currentProjectID, taskID, newProjectID) => {
+    const currentProject = projectLibrary.find(
+      (project) => currentProjectID === project.id
     );
 
-    addTaskToProject("inbox-01", newTask);
-    console.log(projectLibrary);
-  });
+    const newTargetProject = projectLibrary.find(
+      (project) => newProjectID === project.id
+    );
+    if(!currentProject || !newTargetProject) return
+    const taskIndex = currentProject.taskArray.indexOf(
+      (task) => taskID === task.id
+    );
+    const targetTask = currentProject.taskArray.find(
+      (task) => taskID === task.id
+    );
+
+    if(!taskIndex || !targetTask) return
+
+    const objCopy = {
+      ...targetTask,
+      projectID: newProjectID,
+    };
+
+    currentProject.taskArray.splice(taskIndex, 1);
+    newTargetProject.taskArray.push(objCopy)
+
+  };
+
+  return {
+    saveProjects,
+    checkInboxObjectCreation,
+    getProjectLibrary,
+    getTask,
+    deleteProjectfromLibrary,
+    addProjectToLibrary,
+    addTaskToProject,
+    deleteTask,
+    editTask,
+    changeCompletedStatus,
+  };
 })();
