@@ -1,10 +1,10 @@
 // state.js
 
-function saveToLocal(projects) {
+const saveToLocal = (projects) => {
   localStorage.setItem("projects", JSON.stringify(projects));
 }
 
-function loadFromLocal() {
+const loadFromLocal = () => {
   const data = localStorage.getItem("projects");
 
   if (!data) return [];
@@ -82,6 +82,8 @@ export const AppManager = (() => {
         `No project with ID: ${projectID} found in Project Library`,
       );
     }
+
+    
 
     targetProject.taskArray.push(task);
 

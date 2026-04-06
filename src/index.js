@@ -12,10 +12,10 @@ console.log(app.getProjectLibrary())
 // const inboxProject = createProject("Inbox", "inbox-01");
 
 // console.log(inboxProject)
-// const testProject02 = createProject("Test Project O2", "inbox-02");
+const testProject02 = createProject("Test Project O2", "inbox-02");
 
 
-// addProjectToLibrary(testProject02);
+// app.addProjectToLibrary(testProject02);
 
 // const testTask = createTask(
 //   "task item",
@@ -60,6 +60,22 @@ console.log(app.getProjectLibrary())
     )
 
     app.addTaskToProject('inbox-01', newTask);
-    console.log(app.getProjectLibrary())
 
   })
+
+/////////////////////////////////////////////////////
+
+const display = document.querySelector('.display');
+const projectLibrary = app.getProjectLibrary();
+
+display.innerHTML = "";
+const ul = document.createElement('ul');  
+projectLibrary.forEach(project => {
+  
+  const liEl = document.createElement('li');
+  liEl.textContent = project.title;
+  // liEl.dataset.id = project.id;
+
+  ul.append(liEl)
+  display.append(ul)
+})
