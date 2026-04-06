@@ -4,198 +4,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurant</title>
+    <title>Document</title>
 </head>
 
 <body>
+    <form id="todo-form" aria-labelledby="form-title">
+        <h2 id="form-title">Add a new task</h2>
 
-    <header>
-        <div class="container">
-            <div class="menu-group-mobile">
-                <div class="logo-group">
-                    <div class="logo-group__illustration">&#127829;</div>
-                    <div class="logo-group__text">Pizza <span>Palace</span></div>
-                </div>
-                <button class="menu-burger-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                        <title>menu</title>
-                        <path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
-                    </svg></button>
-            </div>
-            <nav class="hide">
-                <ul>
-                    <li><button class="nav-btn" data-page="home">Home</button></li>
-                    <li><button class="nav-btn" data-page="menu">Menu</button></li>
-                    <li><button class="nav-btn" data-page="about">About</button></li>
-                </ul>
-            </nav>
+        <!-- Title -->
+        <div>
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required aria-required="true" />
         </div>
-    </header>
 
-    <main>
-        <div id="content">
-            <div class="hero">
-                <div class="container">
-                    <div class="hero__content">
-                        <div class="banner-card">EST. LONDON, 1987</div>
-                        <h1>Crafted with <span>fire & love</span></h1>
-                        <h2>Stone-fired Neapolitan pizza, made from scratch every morning with hand-stretched dough and
-                            San
-                            Marzano tomatoes.</h2>
-                    </div>
-                    <div class="hero__image">
-                        <div class="hero__image-placeholder">&#127829;</div>
-                    </div>
-                </div>
-            </div>
-            <dl class="stats">
-                <div class="container">
-                    <div class="stats__item">
-                        <dt class="stats__label">Years open</dt>
-                        <dd class="stats__value">37+</dd>
-                    </div>
-                    <div class="stats__item">
-                        <dt class="stats__label">Pizzas on menu</dt>
-                        <dd class="stats__value">24</dd>
-                    </div>
-                    <div class="stats__item">
-                        <dt class="stats__label">Oven temperature</dt>
-                        <dd class="stats__value">900°</dd>
-                    </div>
-                    <div class="stats__item">
-                        <dt class="stats__label">Average rating</dt>
-                        <dd class="stats__value">4.9★</dd>
-                    </div>
-                </div>
-            </dl>
-            <div class="specials">
-                <div class="container">
-                    <div class="header">
-                        <div class="section-header__group">
-                            <span>This week</span>
-                            <h3>Chef's Specials</h3>
-                        </div>
-                        <button class="view-menu-btn" data-page="menu">View full menu →</button>
-                    </div>
-                    <div class="card-grid">
-                        <div class="menu-card">
-                            <div class="menu-card__header">&#128293;</div>
-                            <div class="menu-card__body">
-                                <h4>Diavola Nera</h4>
-                                <p>Squid ink base, 'nduja, smoked mozzarella, pickled chillies, fresh basil.</p>
-                                <span class="menu-card__price">£14.50</span>
-                            </div>
-                        </div>
-                        <div class="menu-card">
-                            <div class="menu-card__header">&#127806;</div>
-                            <div class="menu-card__body">
-                                <h4>Verde Primavera</h4>
-                                <p>Pesto bianco, courgette, asparagus, ricotta, lemon zest, pine nuts.</p>
-                                <span class="menu-card__price">£14.50</span>
-                            </div>
-                        </div>
-                        <div class="menu-card">
-                            <div class="menu-card__header">&#128668;</div>
-                            <div class="menu-card__body">
-                                <h4>Truffle Regina</h4>
-                                <p>Truffle cream, wild mushrooms, taleggio, crispy pancetta, rosemary.</p>
-                                <span class="menu-card__price">£14.50</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="features">
-                <div class="container">
-                    <div class="header">
-                        <span>Why we're different</span>
-                        <h3>The Palace Way</h3>
-                    </div>
-                    <div class="card-grid">
-                        <div class="feature-card">
-                            <div class="feature-card__icon">&#128293;</div>
-                            <h4>Wood-fired Ovens</h4>
-                            <p>Our hand-built Neapolitan ovens reach 900°F, charring the crust in 90 seconds for that
-                                impossible leopard-spot finish.</p>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-card__icon">&#127806;</div>
-                            <h4>48-hour cold dough</h4>
-                            <p>Slow fermentation in the cold means a lighter, more digestible base with real flavour —
-                                not just texture.</p>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-card__icon">&#128668;</div>
-                            <h4>Sourced locally</h4>
-                            <p>All produce comes from farms within 50 miles of London. Our mozzarella is made fresh each
-                                morning in Bermondsey.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <!-- Description -->
+        <div>
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4"></textarea>
         </div>
-    </main>
 
-    <footer>
-        <div class="footer__main">
-            <div class="container">
-                <div class="footer__col">
-                    <div class="logo-group">
-                        <div class="logo-group__illustration">&#127829;</div>
-                        <div class="logo-group__text">Pizza <span>Palace</span></div>
-                    </div>
-                    <p>London's favourite Neapolitan pizza since 1987. Two locations, one obsession.</p>
-                </div>
-                <div class="footer__col visit-us">
-                    <h5>Visit Us</h5>
-                    <address>12 Napoli Street,
-                        <br>Soho,
-                        <br>London,
-                        <br>W1F 9AB
-                    </address>
-                    <address>74 The Arches,
-                        <br>Shoreditch,
-                        <br>London,
-                        <br>E1 6RF
-                    </address>
-                </div>
-                <div class="footer__col opening-hours">
-                    <h5>Hours</h5>
-                    <dl class="hours">
-                        <div class="hours__row">
-                            <dt>Mon – Thu:</dt>
-                            <dd><time>12:00</time> – <time>22:00</time></dd>
-                        </div>
-                        <div class="hours__row">
-                            <dt>Fri – Sat:</dt>
-                            <dd><time>12:00</time> – <time>23:00</time></dd>
-                        </div>
-                        <div class="hours__row">
-                            <dt>Sunday:</dt>
-                            <dd><time>12:00</time> – <time>21:00</time></dd>
-                        </div>
-                    </dl>
-                </div>
-                <div class="footer__col contact-us">
-                    <h5>Contact</h5>
-                    <address>
-                        <a href="tel:+442071234567">020 7123 4567</a>
-                        <a href="mailto:hello@pizzapalace.co.uk">hello@pizzapalace.co.uk</a>
-                    </address>
-                </div>
-            </div>
+        <!-- Due Date -->
+        <div>
+            <label for="due-date">Due date</label>
+            <input type="date" id="due-date" name="dueDate" required aria-required="true" />
         </div>
-        <div class="footer__legal">
-            <div class="container">
-                <p>© 2026 Pizza Palace Ltd. All rights reserved.</p>
-                <ul class="footer__links">
-                    <li><a href="#">Privacy</a></li>
-                    <li><a href="#">Terms</a></li>
-                    <li><a href="#">Accessiblity</a></li>
-                </ul>
-            </div>
-        </div>
-    </footer>
 
+        <!-- Priority -->
+        <fieldset>
+            <legend>Priority</legend>
+
+            <div>
+                <input type="radio" id="priority-low" name="priority" value="low" required />
+                <label for="priority-low">Low</label>
+            </div>
+
+            <div>
+                <input type="radio" id="priority-medium" name="priority" value="medium" />
+                <label for="priority-medium">Medium</label>
+            </div>
+
+            <div>
+                <input type="radio" id="priority-high" name="priority" value="high" />
+                <label for="priority-high">High</label>
+            </div>
+        </fieldset>
+
+        <!-- Submit -->
+        <button type="submit">Add task</button>
+    </form>
 </body>
 
 </html>
