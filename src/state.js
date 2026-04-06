@@ -1,10 +1,26 @@
 // state.js
-export const AppManager = (() => {
-  const projectLibrary = [];
 
-  function saveProjects(projects) {
-    localStorage.setItem("projects", JSON.stringify(projects));
+function saveToLocal(projects) {
+  localStorage.setItem("projects", JSON.stringify(projects));
+}
+
+function loadFromLocal() {
+  const data = localStorage.getItem("projects");
+
+  if (!data) return [];
+
+  try {
+    return JSON.parse(data);
+  } catch (error) {
+    console.error("JSON parse error:", error.message);
+    return [];
   }
+}
+
+export const AppManager = (() => {
+  //   const projectLibrary = [];
+
+  const projectLibrary = loadFromLocal();
 
   const checkInboxObjectCreation = () => {
     const inbox = projectLibrary.find((project) => project.id === "inbox-01");
@@ -17,6 +33,7 @@ export const AppManager = (() => {
       };
 
       projectLibrary.push(obj);
+      saveToLocal(projectLibrary);
     }
   };
 
@@ -24,7 +41,7 @@ export const AppManager = (() => {
 
   const getTask = (taskID, projectID) => {
     const targetProject = projectLibrary.find(
-      (project) => projectID === project.id
+      (project) => projectID === project.id,
     );
     if (!targetProject) {
       return console.warn(
@@ -33,29 +50,32 @@ export const AppManager = (() => {
     }
 
     const targetTask = targetProject.taskArray.find(
-      (task) => taskID === task.id
+      (task) => taskID === task.id,
     );
 
     return { ...targetTask };
   };
 
   const deleteProjectfromLibrary = (projectID) => {
-    const projectIndex = projectLibrary.indexOf(
+    const projectIndex = projectLibrary.findIndex(
       (project) => projectID === project.id,
     );
 
-    if (!projectID) return console.warn(`${projectID} could not be found`);
+    if (projectIndex === -1)
+      return console.warn(`${projectID} could not be found`);
 
     projectLibrary.splice(projectIndex, 1);
+    saveToLocal(projectLibrary);
   };
 
   const addProjectToLibrary = (project) => {
     projectLibrary.push(project);
+    saveToLocal(projectLibrary);
   };
 
   const addTaskToProject = (projectID, task) => {
     const targetProject = projectLibrary.find(
-      (project) => projectID === project.id
+      (project) => projectID === project.id,
     );
     if (!targetProject) {
       return console.warn(
@@ -66,11 +86,12 @@ export const AppManager = (() => {
     targetProject.taskArray.push(task);
 
     task.projectID = targetProject.id; //add ProjectID to task to associate it with its parent
+    saveToLocal(projectLibrary);
   };
 
   const deleteTask = (taskID, projectID) => {
     const targetProject = projectLibrary.find(
-      (project) => projectID === project.id
+      (project) => projectID === project.id,
     );
 
     if (!targetProject) {
@@ -79,21 +100,15 @@ export const AppManager = (() => {
       );
     }
 
-    const targetTask = targetProject.taskArray.find(
-      (task) => taskID === task.id
+    const taskIndex = targetProject.taskArray.findIndex(
+      (task) => taskID === task.id,
     );
 
-    if (!targetTask) {
-      return console.warn(
-        `No task with ID: ${taskID} found in ${targetProject.title}`,
-      );
-    }
-
-    const taskIndex = targetProject.taskArray.find(
-      (task) => taskID === task.id
-    );
+    if (taskIndex === -1)
+      return console.warn("Task cannot be found in target project.");
 
     targetProject.taskArray.splice(taskIndex, 1);
+    saveToLocal(projectLibrary);
   };
 
   const editTask = (projectID, taskID, newObj) => {
@@ -102,12 +117,12 @@ export const AppManager = (() => {
     );
     if (!targetProject) return console.warn("No project found");
 
-    const taskIndex = targetProject.taskArray.indexOf(
-      (task) => taskID === task.id
+    const taskIndex = targetProject.taskArray.findIndex(
+      (task) => taskID === task.id,
     );
-    if (!targetTask) return console.warn("No task found");
+    if (taskIndex === -1) return console.warn("No task found");
     const targetTask = targetProject.taskArray.find(
-      (task) => taskID === task.id
+      (task) => taskID === task.id,
     );
 
     targetProject.taskArray[taskIndex] = {
@@ -115,41 +130,42 @@ export const AppManager = (() => {
       ...newObj,
     };
 
-    //save
+    saveToLocal(projectLibrary);
   };
 
   const changeCompletedStatus = (taskID, projectID, status) => {
     const targetProject = projectLibrary.find(
-      (project) => projectID === project.id
+      (project) => projectID === project.id,
     );
     if (!targetProject) return console.warn("No project found");
 
     const targetTask = targetProject.taskArray.find(
-      (task) => taskID === task.id
+      (task) => taskID === task.id,
     );
 
     if (!targetTask) return console.warn("No task found");
 
     targetTask.isCompleted = status;
+    saveToLocal(projectLibrary);
   };
 
   const transferTask = (currentProjectID, taskID, newProjectID) => {
     const currentProject = projectLibrary.find(
-      (project) => currentProjectID === project.id
+      (project) => currentProjectID === project.id,
     );
 
     const newTargetProject = projectLibrary.find(
-      (project) => newProjectID === project.id
+      (project) => newProjectID === project.id,
     );
-    if(!currentProject || !newTargetProject) return
-    const taskIndex = currentProject.taskArray.indexOf(
-      (task) => taskID === task.id
+    if (!currentProject || !newTargetProject) return;
+    const taskIndex = currentProject.taskArray.findIndex(
+      (task) => taskID === task.id,
     );
     const targetTask = currentProject.taskArray.find(
-      (task) => taskID === task.id
+      (task) => taskID === task.id,
     );
 
-    if(!taskIndex || !targetTask) return
+    if (taskIndex === -1 || !targetTask) return;
 
     const objCopy = {
       ...targetTask,
@@ -157,12 +173,11 @@ export const AppManager = (() => {
     };
 
     currentProject.taskArray.splice(taskIndex, 1);
-    newTargetProject.taskArray.push(objCopy)
-
+    newTargetProject.taskArray.push(objCopy);
+    saveToLocal(projectLibrary);
   };
 
   return {
-    saveProjects,
     checkInboxObjectCreation,
     getProjectLibrary,
     getTask,
@@ -172,5 +187,6 @@ export const AppManager = (() => {
     deleteTask,
     editTask,
     changeCompletedStatus,
+    transferTask,
   };
 })();
