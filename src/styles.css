@@ -21,9 +21,9 @@ html {
 }
 
 body {
-    font-family: var(--font-body);
-    font-size: var(--fs-body);
-    font-weight: var(--fw-regular);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
     line-height: 1.6;
     color: var(--color-text-primary);
     background-color: var(--color-bg-page);
@@ -114,4 +114,134 @@ h6 {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+.container {
+    display: grid;
+    grid-template-columns: auto 1fr;
+}
+
+aside {
+    padding: 2rem;
+    min-height: 100svh;
+    background-color: rgb(246, 244, 239);
+}
+
+.display {
+    margin: 20px;
+}
+
+.td-main {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.td-task {
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.td-task:hover {
+    background-color: rgb(246, 244, 239);
+}
+
+.td-task-title {
+    font-size: 14px;
+}
+
+.td-task-desc {
+    font-size: 12px;
+}
+
+.td-task-meta {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 11px;
+    padding-bottom: 0.5rem;
+}
+
+.td-due {
+    color: rgb(114, 114, 114);
+}
+
+.td-priority {
+    text-transform: uppercase;
+    font-size: 10px;
+    background-color: rgb(227, 227, 227);
+    padding: 0.1rem 0.4rem;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.td-p-low {
+    background-color: rgb(209, 243, 205);
+    color: rgb(18, 74, 23);
+}
+
+.td-p-med {
+    background-color: bisque;
+    color: rgb(74, 18, 18);
+}
+.td-p-high {
+    background-color: rgb(255, 196, 196);
+    color: rgb(162, 15, 15);
+}
+
+.td-task-actions {
+    visibility: hidden;
+    opacity: 0;
+      margin-left: auto;
+      display: flex;
+      gap: 0.25rem;
+}
+
+.td-task:hover .td-task-actions {
+    visibility: visible;
+    opacity: 1;
+}
+
+.td-action-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    height: 25px;
+    width: 25px;
+    line-height: initial;
+    font-size: 0.8rem;
+    border: 1px solid lightgray;
+    cursor: pointer;
+}
+
+.td-expanded-detail {
+    border-top: 1px solid lightgray; /* padding may need to be removed when element collapsed*/
+    padding-top: 0.5rem;
+    font-size: 12px;
+    display: grid;
+    grid-template-columns: 200px 200px;
+    row-gap: 0.5rem;
+}
+
+.td-detail-row {
+    display: grid;
+}
+
+.td-detail-label {
+    font-size: 11px;
+    color: grey;
+    text-transform: uppercase;
+}
+
+.td-notes {
+grid-column-start: 1;
+grid-column-end: 3;
+}
+
+.hidden {
+    display: none;
 }

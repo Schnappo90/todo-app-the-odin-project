@@ -8,53 +8,146 @@
 </head>
 
 <body>
-    <form id="todo-form" aria-labelledby="form-title">
-        <h2 id="form-title">Add a new task</h2>
+    <div class="container">
+        <aside>hello</aside>
+        <main>
+            <form id="todo-form" aria-labelledby="form-title">
+                <h2 id="form-title">Add a new task</h2>
 
-        <!-- Title -->
-        <div>
-            <label for="title">Title</label>
-            <input type="text" id="title" name="title" required aria-required="true" />
-        </div>
+                <!-- Title -->
+                <div>
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" required aria-required="true" />
+                </div>
 
-        <!-- Description -->
-        <div>
-            <label for="description">Description</label>
-            <textarea id="description" name="description" rows="4"></textarea>
-        </div>
+                <!-- Description -->
+                <div>
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4"></textarea>
+                </div>
 
-        <!-- Due Date -->
-        <div>
-            <label for="due-date">Due date</label>
-            <input type="date" id="due-date" name="dueDate" required aria-required="true" />
-        </div>
+                <!-- Notes -->
 
-        <!-- Priority -->
-        <fieldset>
-            <legend>Priority</legend>
+                                <div>
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" name="notes" rows="4"></textarea>
+                </div>
 
-            <div>
-                <input type="radio" id="priority-low" name="priority" value="low" required />
-                <label for="priority-low">Low</label>
-            </div>
+                <!-- Due Date -->
+                <div>
+                    <label for="due-date">Due date</label>
+                    <input type="date" id="due-date" name="dueDate" required aria-required="true" />
+                </div>
 
-            <div>
-                <input type="radio" id="priority-medium" name="priority" value="medium" />
-                <label for="priority-medium">Medium</label>
-            </div>
+                <!-- Priority -->
+                <fieldset>
+                    <legend>Priority</legend>
 
-            <div>
-                <input type="radio" id="priority-high" name="priority" value="high" />
-                <label for="priority-high">High</label>
-            </div>
-        </fieldset>
+                    <div>
+                        <input type="radio" id="priority-low" name="priority" value="low" required />
+                        <label for="priority-low">Low</label>
+                    </div>
 
-        <!-- Submit -->
-        <button type="submit">Add task</button>
-    </form>
-    <section class="display">
+                    <div>
+                        <input type="radio" id="priority-medium" name="priority" value="medium" />
+                        <label for="priority-medium">Medium</label>
+                    </div>
 
-    </section>
+                    <div>
+                        <input type="radio" id="priority-high" name="priority" value="high" />
+                        <label for="priority-high">High</label>
+                    </div>
+                </fieldset>
+
+                <!-- Submit -->
+                <button type="submit">Add task</button>
+            </form>
+            <section class="display">
+                <div class="td-main">
+                    <!-- <div class="td-task expanded" data-taskID="" data-projectID="">
+                        <div class="td-checkbox"><input type="checkbox" name="task-complete" id="ask-complete"></div>
+                        <div class="td-task-body">
+                            <div class="td-task-title">Research Webpack config options</div>
+                            <div class="td-task-desc">Look into code splitting, tree shaking, and lazy loading.</div>
+                            <div class="td-task-meta">
+                                <span class="td-due overdue">Due Apr 3</span>
+                                <span class="td-priority td-p-high">High</span>
+                            </div>
+                            <div class="td-expanded-detail">
+                                <div class="td-detail-row">
+                                    <span class="td-detail-label">Due date</span>
+                                    <span class="td-detail-val">3 Apr 2026</span>
+                                </div>
+                                <div class="td-detail-row">
+                                    <span class="td-detail-label">Priority</span>
+                                    <span class="td-detail-val">High</span>
+                                </div>
+                                <div class="td-detail-row td-notes">
+                                    <span class="td-detail-label">Notes</span>
+                                    <span class="td-detail-val">Check the official Webpack 5 docs and compare with Vite
+                                        for
+                                        the
+                                        next
+                                        project.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="td-task-actions">
+                            <div class="td-action-btn">✎</div>
+                            <div class="td-action-btn">✕</div>
+                        </div>
+                    </div>
+
+                    <div class="td-task expanded" data-taskID="" data-projectID="">
+                        <div class="td-checkbox"><input type="checkbox" name="task-complete" id="ask-complete"></div>
+                        <div class="td-task-body">
+                            <div class="td-task-title">${task.title}</div>
+                            <div class="td-task-desc">${task.description}</div>
+                            <div class="td-task-meta">
+                                <span class="td-due overdue">Due ${task.dueDate}</span>
+                                <span class="td-priority td-p-high">${task.priority}</span>
+                            </div>
+                            <div class="td-expanded-detail">
+                                <div class="td-detail-row">
+                                    <span class="td-detail-label">Due date</span>
+                                    <span class="td-detail-val">${task.dueDate}</span>
+                                </div>
+                                <div class="td-detail-row">
+                                    <span class="td-detail-label">Priority</span>
+                                    <span class="td-detail-val">${task.priority}</span>
+                                </div>
+                                <div class="td-detail-row td-notes">
+                                    <span class="td-detail-label">Notes</span>
+                                    <span class="td-detail-val">${task.notes}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="td-task-actions">
+                            <div class="td-action-btn">✎</div>
+                            <div class="td-action-btn">✕</div>
+                        </div>
+                    </div>
+
+                    <div class="td-task">
+                        <div class="td-checkbox"><input type="checkbox" name="task-complete" id="ask-complete"></div>
+                        <div class="td-task-body">
+                            <div class="td-task-title">Write unit tests for todo module</div>
+                            <div class="td-task-meta">
+                                <span class="td-due">Due Apr 6</span>
+                                <span class="td-priority td-p-med">Medium</span>
+                            </div>
+                        </div>
+                        <div class="td-task-actions">
+                            <button class="td-action-btn edit-btn">✎</button>
+                            <button class="td-action-btn delete-btn">✕</button>
+                        </div>
+                    </div> -->
+
+                </div> <!--td-main-->
+
+            </section>
+        </main>
+    </div>
 </body>
 
 </html>

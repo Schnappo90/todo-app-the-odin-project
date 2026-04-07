@@ -6,11 +6,12 @@ export function createProject(title, id = self.crypto.randomUUID(), taskArray = 
   }
 }
 
-export function createTask(title, description, dueDate, priority) {
+export function createTask(title, description, notes, dueDate, priority) {
   const id = self.crypto.randomUUID()
   return { 
     title, 
-    description, 
+    description,
+    notes, 
     dueDate, 
     priority, 
     id, 
