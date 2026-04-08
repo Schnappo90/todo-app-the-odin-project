@@ -1,3 +1,23 @@
+/* Fonts */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+
+/* ==== Variables ==== */
+
+:root {
+    /* Typography */
+    --ff-heading: 'DM Sans', Helvetica, sans-serif;
+
+    --fs-button: 12px;
+
+    /* Spacing */
+    --spacing-md: 1.25rem;
+
+    /* Sizing */
+    --button-height: 30px;
+}
+
 /* ============================================================
    3. CSS RESET
    ============================================================ */
@@ -122,13 +142,100 @@ h6 {
 }
 
 aside {
-    padding: 2rem;
+    padding: 1.25rem;
+    min-width: 220px;
     min-height: 100svh;
     background-color: rgb(246, 244, 239);
+    border-inline-end: 1px solid lightgray;
+}
+
+.td-app-logo {
+    font-family: serif;
+    margin-block-end: 15px;
+}
+
+.td-section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: gray;
+    margin-block-end: 4px;
+}
+
+.td-project-menu .td-project,
+.td-open-project-form{
+    width: 100%;
+    min-height: var(--button-height); 
+    font-size: var(--fs-button);
+    padding: 0.25rem 0.5rem;
+    text-align: left;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    border-radius: 6px;
+    font-family: var(--ff-heading);
+    font-weight: 500;
+    margin-block-end: 4px;
+}
+
+.td-project-count {
+    margin-left: auto;
+    color: gray;
+}
+
+.td-project-dot {
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+}
+
+.td-project-menu .td-project.active {
+    background-color: white;
+    border: 1px solid lightgray;
+}
+
+.td-add-project {
+    color: gray;
+}
+
+
+/*====== Project Header ====== */
+.td-main-header {
+    padding: var(--spacing-md) var(--spacing-md) 0px;
+    border-block-end: 1px solid lightgray;
+}
+
+.td-main-header h1 {
+    font-size: 1.25rem;
+    font-family: var(--ff-heading);
+    font-weight: 400;
+    margin-block-end: 0.15rem;
+
+}
+
+.td-main-meta {
+    color: grey;
+    margin-block-end: 1rem;
+}
+
+.td-main-meta,
+.td-tabs {
+    font-size: 12px;
+}
+
+.td-tabs {
+    display: flex;
+    gap: 0.15rem;
+}
+
+.td-tabs button {
+    /* background-color: red; */
+    padding: 0.25rem 1rem;
 }
 
 .display {
-    margin: 20px;
+    margin-top: var(--spacing-md);
+    padding-inline: var(--spacing-md);
 }
 
 .td-main {
@@ -144,14 +251,21 @@ aside {
     justify-content: flex-start;
     gap: 1rem;
     cursor: pointer;
+    max-width: 1000px;
 }
 
 .td-task:hover {
-    background-color: rgb(246, 244, 239);
+    background-color: rgba(246, 244, 239, 0.398);
+}
+
+.td-task-body {
+    flex: 1;
 }
 
 .td-task-title {
     font-size: 14px;
+    line-height: initial;
+    margin-bottom: 0.15rem;
 }
 
 .td-task-desc {
@@ -193,10 +307,12 @@ aside {
 }
 
 .td-task-actions {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
     visibility: hidden;
     opacity: 0;
       margin-left: auto;
-      display: flex;
       gap: 0.25rem;
 }
 
@@ -244,4 +360,85 @@ grid-column-end: 3;
 
 .hidden {
     display: none;
+}
+
+.td-tabs .active {
+    border-block-end: 2px solid black;
+}
+
+.custom-checkbox {
+    border: 1px solid lightgray;
+    border-radius: 50%;
+    min-height: 20px;
+    min-width: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin-top: 2px /* maybe remove this margin - */
+} 
+
+input[type="checkbox"]:hover ~ .custom-checkbox {
+    background-color: rgb(255, 237, 215)ray;
+}
+
+input[type="checkbox"]:hover ~ .custom-checkbox svg {
+    fill: lightgray;
+}
+
+input[type="checkbox"]:checked ~ .custom-checkbox {
+    background-color: lightgray;
+}
+
+.custom-checkbox svg {
+    fill: transparent;
+    height: 12px;
+    width: 12px;
+}
+
+input[type="checkbox"]:checked ~ .custom-checkbox svg {
+    fill: black;
+}
+
+input[type="checkbox"] {
+    display: none;
+}
+
+/* Aside Form Container */
+
+
+.td-project-form {
+    position: relative;
+}
+
+.td-project-form input[type="text"] {
+    width: 100%;
+    border: 1px solid lightgray;
+    font-size: var(--fs-button);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    height: var(--button-height);
+}
+
+.td-project-form input::placeholder {
+    font-size: 12px;
+    font-family: var(--ff-heading);
+}
+
+.add-project-form-btn {
+    position: absolute;
+    min-width: px;
+    top: 0;
+    right:0;
+    height: 100%;
+    background-color: rgb(230, 230, 230);
+    border: 1px solid lightgray;
+    border-left: none;
+    padding: 0 0.5rem;
+    /* border-radius: 6px; */
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    font-size: 12px;
+    font-family: var(--ff-heading);
 }
