@@ -141,9 +141,59 @@ h6 {
     grid-template-columns: auto 1fr;
 }
 
+/* To-Do Form Styling */
+
+#todo-form {
+    margin: 20px;
+    display: grid;
+    gap: 12px;
+}
+
+.form-group {
+    display: grid;
+}
+
+.form-group label,
+.radio-group,
+legend {
+    font-size: 14px;
+}
+
+#todo-form input,
+#todo-form textarea
+ {
+    border-radius: 6px;
+    border: 1px solid lightgray;
+    padding-inline: 1rem;
+}
+
+#todo-form button {
+    width: 100%;
+    background-color: rgb(244, 241, 241);
+    padding: 0.25rem;
+    border-radius: 6px;
+
+}
+
+.radio-group {
+    display: flex;
+    gap: 1.5rem
+}
+
+fieldset {
+    margin-bottom: 1rem;
+}
+
+.form-title {
+    font-family: var(--ff-heading);
+    font-weight: 400;
+}
+
+/* Side Menu  */
+
 aside {
     padding: 1.25rem;
-    min-width: 220px;
+    min-width: 250px;
     min-height: 100svh;
     background-color: rgb(246, 244, 239);
     border-inline-end: 1px solid lightgray;
@@ -203,6 +253,9 @@ aside {
 .td-main-header {
     padding: var(--spacing-md) var(--spacing-md) 0px;
     border-block-end: 1px solid lightgray;
+    width: 100%;
+    /* position: fixed;
+    background-color: white; */
 }
 
 .td-main-header h1 {
@@ -229,12 +282,12 @@ aside {
 }
 
 .td-tabs button {
-    /* background-color: red; */
     padding: 0.25rem 1rem;
 }
 
 .display {
-    margin-top: var(--spacing-md);
+    margin-block: var(--spacing-md);
+    /* margin-top: 150px; */
     padding-inline: var(--spacing-md);
 }
 
@@ -293,16 +346,16 @@ aside {
 }
 
 .td-p-low {
-    background-color: rgb(209, 243, 205);
+    background-color: rgba(209, 243, 205, 0.558);
     color: rgb(18, 74, 23);
 }
 
 .td-p-med {
-    background-color: bisque;
+    background-color: rgba(255, 228, 196, 0.602);
     color: rgb(74, 18, 18);
 }
 .td-p-high {
-    background-color: rgb(255, 196, 196);
+    background-color: rgba(255, 196, 196, 0.583);
     color: rgb(162, 15, 15);
 }
 
@@ -385,20 +438,24 @@ input[type="checkbox"]:hover ~ .custom-checkbox {
 
 input[type="checkbox"]:hover ~ .custom-checkbox svg {
     fill: lightgray;
+    opacity: 1;
 }
 
 input[type="checkbox"]:checked ~ .custom-checkbox {
-    background-color: lightgray;
+    background-color: rgb(120, 201, 117);
+    border-color: green;
 }
 
 .custom-checkbox svg {
-    fill: transparent;
+    opacity: 0;
     height: 12px;
     width: 12px;
+    transition: opacity ease 0.25s;
 }
 
 input[type="checkbox"]:checked ~ .custom-checkbox svg {
-    fill: black;
+    fill: rgb(255, 255, 255);
+    opacity: 1;
 }
 
 input[type="checkbox"] {
@@ -414,7 +471,7 @@ input[type="checkbox"] {
 
 .td-project-form input[type="text"] {
     width: 100%;
-    border: 1px solid lightgray;
+    border: 1px solid transparent;
     font-size: var(--fs-button);
     padding: 0.25rem 0.5rem;
     border-radius: 6px;
@@ -433,8 +490,8 @@ input[type="checkbox"] {
     right:0;
     height: 100%;
     background-color: rgb(230, 230, 230);
-    border: 1px solid lightgray;
-    border-left: none;
+    /* border: 1px solid lightgray;
+    border-left: none; */
     padding: 0 0.5rem;
     /* border-radius: 6px; */
     border-top-right-radius: 6px;

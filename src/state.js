@@ -83,8 +83,6 @@ export const AppManager = (() => {
       );
     }
 
-    
-
     targetProject.taskArray.push(task);
 
     task.projectID = targetProject.id; //add ProjectID to task to associate it with its parent

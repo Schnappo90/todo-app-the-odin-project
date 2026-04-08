@@ -31,6 +31,7 @@ export function aside() {
     if (index === 0) {
       button.classList.add("active");
       button.setAttribute("aria-current", "true");
+      button.setAttribute("data-id", project.id);
     }
 
     button.dataset.id = project.id;
@@ -95,5 +96,4 @@ export function aside() {
   return asideEl;
 }
 
-
-app.deleteProjectfromLibrary('inbox-02'); // REMOVE THE PROJECTS PROPERLY AND REMOVE THIS LINE OF CODE
+const projectSection = document.querySelector('.td-project-menu');

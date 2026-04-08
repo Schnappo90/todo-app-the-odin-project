@@ -48,73 +48,77 @@
 
     </div>
     </aside> -->
-    <main>
-        <form id="todo-form" class="hidden" aria-labelledby="form-title">
-            <h2 id="form-title">Add a new task</h2>
+        <main>
+            <div class="form-container hidden">
+                <form id="todo-form" aria-labelledby="form-title">
+                    <h2 class="form-title">Add a new task</h2>
 
-            <!-- Title -->
-            <div>
-                <label for="title">Title</label>
-                <input type="text" id="title" name="title" required aria-required="true" />
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" name="title" required aria-required="true" />
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="4"></textarea>
+                    </div>
+
+                    <!-- Notes -->
+
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" rows="4"></textarea>
+                    </div>
+
+                    <!-- Due Date -->
+                    <div class="form-group">
+                        <label for="due-date">Due date</label>
+                        <input type="date" id="due-date" name="dueDate" required aria-required="true" />
+                    </div>
+
+                    <!-- Priority -->
+                    <fieldset>
+                        <legend>Priority</legend>
+
+                        <div class="radio-group">
+                            <div>
+                                <input type="radio" id="priority-low" name="priority" value="low" required />
+                                <label for="priority-low">Low</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" id="priority-medium" name="priority" value="medium" />
+                                <label for="priority-medium">Medium</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" id="priority-high" name="priority" value="high" />
+                                <label for="priority-high">High</label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Submit -->
+                    <button type="submit">Add task</button>
+                </form>
             </div>
 
-            <!-- Description -->
-            <div>
-                <label for="description">Description</label>
-                <textarea id="description" name="description" rows="4"></textarea>
-            </div>
-
-            <!-- Notes -->
-
-            <div>
-                <label for="notes">Notes</label>
-                <textarea id="notes" name="notes" rows="4"></textarea>
-            </div>
-
-            <!-- Due Date -->
-            <div>
-                <label for="due-date">Due date</label>
-                <input type="date" id="due-date" name="dueDate" required aria-required="true" />
-            </div>
-
-            <!-- Priority -->
-            <fieldset>
-                <legend>Priority</legend>
-
-                <div>
-                    <input type="radio" id="priority-low" name="priority" value="low" required />
-                    <label for="priority-low">Low</label>
-                </div>
-
-                <div>
-                    <input type="radio" id="priority-medium" name="priority" value="medium" />
-                    <label for="priority-medium">Medium</label>
-                </div>
-
-                <div>
-                    <input type="radio" id="priority-high" name="priority" value="high" />
-                    <label for="priority-high">High</label>
-                </div>
-            </fieldset>
-
-            <!-- Submit -->
-            <button type="submit">Add task</button>
-        </form>
-
-        <header class="td-main-header">
-            <h1 class="td-main-title">Inbox</h1>
-            <div class="td-main-meta">4 tasks · 1 completed</div>
-            <ul class="td-tabs">
-                <li><button role="button" class="td-tab active" aria-label="filter show all">All</button></li>
-                <li><button role="button" class="td-tab" aria-label="filter show active">Active</button></li>
-                <li><button role="button" class="td-tab" aria-label="filter completed">Completed</button></li>
-            </ul>
-        </header>
+            <header class="td-main-header">
+                <h1 class="td-main-title">Inbox</h1>
+                <div class="td-main-meta">4 tasks · 1 completed</div>
+                <ul class="td-tabs">
+                    <li><button role="button" class="td-tab active" aria-label="filter show all">All</button></li>
+                    <li><button role="button" class="td-tab" aria-label="filter show active">Active</button></li>
+                    <li><button role="button" class="td-tab" aria-label="filter completed">Completed</button></li>
+                </ul>
+            </header>
 
 
-        <section class="display">
-            <div class="td-main">
-                <div class="td-task expanded" data-taskID="" data-projectID="">
+            <section class="display">
+                <ul class="td-main">
+                    <div class=" expanded" data-taskID="" data-projectID="">
                     <div class="td-checkbox">
                         <input type="checkbox" name="task-complete" id="task-complete">
                         <label for="task-complete" aria-label="task complete" class="custom-checkbox">
@@ -156,7 +160,7 @@
                     </div>
                 </div>
 
-                <!--<div class="td-task expanded" data-taskID="" data-projectID="">
+                    <!--<div class="td-task expanded" data-taskID="" data-projectID="">
                         <div class="td-checkbox"><input type="checkbox" name="task-complete" id="ask-complete"></div>
                         <div class="td-task-body">
                             <div class="td-task-title">${task.title}</div>
@@ -201,10 +205,10 @@
                         </div>
                     </div> -->
 
-            </div> <!--td-main-->
+                </ul> <!--td-main-->
 
-        </section>
-    </main>
+            </section>
+        </main>
     </div>
 </body>
 
