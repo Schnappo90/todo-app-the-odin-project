@@ -38,6 +38,7 @@ html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     scrollbar-gutter: stable;
+    color-scheme: light dark;
 }
 
 body {
@@ -254,9 +255,13 @@ aside {
     padding: var(--spacing-md) var(--spacing-md) 0px;
     border-block-end: 1px solid lightgray;
     width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
     /* position: fixed;
     background-color: white; */
 }
+
 
 .td-main-header h1 {
     font-size: 1.25rem;

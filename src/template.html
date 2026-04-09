@@ -105,60 +105,64 @@
                 </form>
             </div>
 
-            <header class="td-main-header">
-                <h1 class="td-main-title">Inbox</h1>
-                <div class="td-main-meta">4 tasks · 1 completed</div>
-                <ul class="td-tabs">
-                    <li><button role="button" class="td-tab active" aria-label="filter show all">All</button></li>
-                    <li><button role="button" class="td-tab" aria-label="filter show active">Active</button></li>
-                    <li><button role="button" class="td-tab" aria-label="filter completed">Completed</button></li>
-                </ul>
-            </header>
+            <!-- Header Element -->
+            <!-- <header class="td-main-header">
+                <div class="td-main-container">
+                    <h1 class="td-main-title">Inbox</h1>
+                    <div class="td-main-meta">4 tasks · 1 completed</div>
+                    <ul class="td-tabs">
+                        <li><button role="button" class="td-tab active" aria-label="filter show all">All</button></li>
+                        <li><button role="button" class="td-tab" aria-label="filter show active">Active</button></li>
+                        <li><button role="button" class="td-tab" aria-label="filter completed">Completed</button></li>
+                    </ul>
+                </div>
+                <button class="td-project-delete-btn" data-id="">Delete Project</button>
+            </header> -->
 
 
             <section class="display">
                 <ul class="td-main">
                     <div class=" expanded" data-taskID="" data-projectID="">
-                    <div class="td-checkbox">
-                        <input type="checkbox" name="task-complete" id="task-complete">
-                        <label for="task-complete" aria-label="task complete" class="custom-checkbox">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                <title>check-bold</title>
-                                <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" />
-                            </svg>
-                        </label>
-                    </div>
-                    <div class="td-task-body">
-                        <div class="td-task-title">Research Webpack config options</div>
-                        <div class="td-task-desc">Look into code splitting, tree shaking, and lazy loading.</div>
-                        <div class="td-task-meta">
-                            <span class="td-due overdue">Due Apr 3</span>
-                            <span class="td-priority td-p-high">High</span>
+                        <div class="td-checkbox">
+                            <input type="checkbox" name="task-complete" id="task-complete">
+                            <label for="task-complete" aria-label="task complete" class="custom-checkbox">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <title>check-bold</title>
+                                    <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" />
+                                </svg>
+                            </label>
                         </div>
-                        <div class="td-expanded-detail">
-                            <div class="td-detail-row">
-                                <span class="td-detail-label">Due date</span>
-                                <span class="td-detail-val">3 Apr 2026</span>
+                        <div class="td-task-body">
+                            <div class="td-task-title">Research Webpack config options</div>
+                            <div class="td-task-desc">Look into code splitting, tree shaking, and lazy loading.</div>
+                            <div class="td-task-meta">
+                                <span class="td-due overdue">Due Apr 3</span>
+                                <span class="td-priority td-p-high">High</span>
                             </div>
-                            <div class="td-detail-row">
-                                <span class="td-detail-label">Priority</span>
-                                <span class="td-detail-val">High</span>
-                            </div>
-                            <div class="td-detail-row td-notes">
-                                <span class="td-detail-label">Notes</span>
-                                <span class="td-detail-val">Check the official Webpack 5 docs and compare with Vite
-                                    for
-                                    the
-                                    next
-                                    project.</span>
+                            <div class="td-expanded-detail">
+                                <div class="td-detail-row">
+                                    <span class="td-detail-label">Due date</span>
+                                    <span class="td-detail-val">3 Apr 2026</span>
+                                </div>
+                                <div class="td-detail-row">
+                                    <span class="td-detail-label">Priority</span>
+                                    <span class="td-detail-val">High</span>
+                                </div>
+                                <div class="td-detail-row td-notes">
+                                    <span class="td-detail-label">Notes</span>
+                                    <span class="td-detail-val">Check the official Webpack 5 docs and compare with Vite
+                                        for
+                                        the
+                                        next
+                                        project.</span>
+                                </div>
                             </div>
                         </div>
+                        <div class="td-task-actions">
+                            <div class="td-action-btn">✎</div>
+                            <div class="td-action-btn">✕</div>
+                        </div>
                     </div>
-                    <div class="td-task-actions">
-                        <div class="td-action-btn">✎</div>
-                        <div class="td-action-btn">✕</div>
-                    </div>
-                </div>
 
                     <!--<div class="td-task expanded" data-taskID="" data-projectID="">
                         <div class="td-checkbox"><input type="checkbox" name="task-complete" id="ask-complete"></div>

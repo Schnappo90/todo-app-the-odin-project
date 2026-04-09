@@ -5,11 +5,32 @@ import { css } from "./styles.css";
 import { aside } from "./components/aside.js";
 import { createTaskElement } from "./renderTask.js";
 import { updateDisplay } from "./updateDisplay.js";
+import { createHeader } from "./components/header.js";
 
 const app = AppManager;
 app.checkInboxObjectCreation();
 const projects = app.getProjectLibrary();
 
+//Header Element
+
+const mainEl = document.querySelector('main');
+const header = createHeader(projects[0]);
+mainEl.prepend(header);
+
+const headerFilterButtons = document.querySelector('.td-tabs');
+const filterBtns = headerFilterButtons.querySelectorAll('button');
+
+filterBtns.forEach(button => 
+    button.addEventListener('click', () => {
+        let activeButton = document.querySelector('.td-tab.active');
+        if (activeButton) {
+            activeButton.classList.remove('active')
+        }
+        button.classList.add('active');
+})
+)
+
+// Form Element
 
 const form = document.getElementById("todo-form");
 form.addEventListener("submit", (e) => {
@@ -28,7 +49,10 @@ form.addEventListener("submit", (e) => {
   app.addTaskToProject("inbox-01", newTask);
 
   updateDisplay();
+  renderMenu();
 });
+
+// Task Container
 
 const mainDisplay = document.querySelector(".td-main");
 
@@ -93,24 +117,13 @@ projectForm.addEventListener("submit", (e) => {
   // ADD TOAST MESSAGE
 });
 
+// Menu 
+
 const buttons = menu.querySelectorAll('button');
 
 buttons.forEach(button => 
     button.addEventListener('click', () => {
         let activeButton = document.querySelector('button.active');
-        if (activeButton) {
-            activeButton.classList.remove('active')
-        }
-        button.classList.add('active');
-})
-)
-
-const headerFilterButtons = document.querySelector('.td-tabs');
-const filterBtns = headerFilterButtons.querySelectorAll('button');
-
-filterBtns.forEach(button => 
-    button.addEventListener('click', () => {
-        let activeButton = document.querySelector('.td-tab.active');
         if (activeButton) {
             activeButton.classList.remove('active')
         }
