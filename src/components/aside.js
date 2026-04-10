@@ -36,6 +36,14 @@ export function aside() {
 
     button.dataset.id = project.id;
 
+    // button.addEventListener("click", () => {
+    //     let activeBtn = ul.querySelector('.td-project.active')
+    //     if(activeBtn){
+    //         activeBtn.classList.remove('active');
+    //     }
+    //     button.classList.add('active');
+    // })
+
     const dot = document.createElement("div");
     dot.classList.add("td-project-dot");
     dot.style.background = "#378ADD";
@@ -55,11 +63,6 @@ export function aside() {
     li.append(button);
     ul.append(li);
   });
-
-//   const addBtnTop = document.createElement("button");
-//   addBtnTop.classList.add("td-open-project-form");
-//   addBtnTop.setAttribute("aria-label", "Add new project");
-//   addBtnTop.textContent = "+ New project";
 
   top.append(logo, sectionLabel, ul);
 

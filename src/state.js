@@ -39,6 +39,10 @@ export const AppManager = (() => {
 
   const getProjectLibrary = () => [...projectLibrary];
 
+  const getProject = (projectID) => {
+    return projectLibrary.find(project => projectID === project.id)
+  }
+
   const getTask = (taskID, projectID) => {
     const targetProject = projectLibrary.find(
       (project) => projectID === project.id,
@@ -57,6 +61,11 @@ export const AppManager = (() => {
   };
 
   const deleteProjectfromLibrary = (projectID) => {
+    if(projectID === 'inbox-01'){
+        console.log('Cannot delete Inbox');
+        return;
+    } 
+        
     const projectIndex = projectLibrary.findIndex(
       (project) => projectID === project.id,
     );
@@ -180,6 +189,7 @@ export const AppManager = (() => {
   return {
     checkInboxObjectCreation,
     getProjectLibrary,
+    getProject,
     getTask,
     deleteProjectfromLibrary,
     addProjectToLibrary,

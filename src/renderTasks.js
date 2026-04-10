@@ -1,10 +1,10 @@
 import { AppManager } from "./state.js";
-import { createTaskElement } from "./renderTask.js";
+import { createTaskElement } from "./createTask.js";
 
 const app = AppManager;
 const projects = app.getProjectLibrary();
 
-export function updateDisplay() {
+export function renderTasks() {
   const mainDisplay = document.querySelector(".td-main");
   mainDisplay.innerHTML = "";
 
