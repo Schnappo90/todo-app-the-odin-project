@@ -1,6 +1,7 @@
-// import { formatDate } from "../../utils/dateHelpers.js";
+import { formatDate } from "../utils/dateHelpers.js";
 // 
 export function createTaskElement(task, taskID, projectID) {
+  const formattedDate = formatDate(task.dueDate);
   // Outer container
   const taskEl = document.createElement("li");
   taskEl.classList.add("td-task", "expanded");
@@ -15,6 +16,7 @@ export function createTaskElement(task, taskID, projectID) {
   checkbox.type = "checkbox";
   checkbox.name = "task-complete";
   checkbox.id = `task-complete-${taskID}`;
+  checkbox.checked = task.isCompleted;
 
   const label = document.createElement("label");
   label.setAttribute("for", `task-complete-${taskID}`);
@@ -46,7 +48,7 @@ checkboxWrapper.append(checkbox, label);
 
   const due = document.createElement("span");
   due.classList.add("td-due", "overdue");
-  due.textContent = `Due ${task.dueDate}`;
+  due.textContent = `Due ${formattedDate}`;
 
   const priority = document.createElement("span");
   if (task.priority === "medium") {

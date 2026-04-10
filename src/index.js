@@ -6,28 +6,32 @@ import { aside } from "./components/aside.js";
 import { renderTasks } from "./renderTasks.js";
 import { createHeader } from "./components/header.js";
 import { renderMenu } from "./renderAside.js";
+import { renderHeader } from "./renderHeader.js";
 import { renderUI } from "./renderUI.js";
 
 const app = AppManager;
 app.checkInboxObjectCreation();
 const projects = app.getProjectLibrary();
 
-let currentView;
+let currentView = app.getProject("inbox-01");
 
-
-
-//Header Element
+// ======== Initialise Header Element ========
 
 const mainEl = document.querySelector("main");
-const header = createHeader(projects[0], {
+const header = createHeader(currentView, {
   onDelete: (id) => {
-    app.deleteProjectfromLibrary(id)
-    renderUI();
-  } 
+    app.deleteProjectfromLibrary(id);
+    renderUI(id);
+  },
 });
 mainEl.prepend(header);
 
-// Form Element
+// ======== Initialise Tasks Element ========
+
+renderTasks(currentView);
+
+
+// ======== Form Element ========
 
 const form = document.getElementById("todo-form");
 form.addEventListener("submit", (e) => {
@@ -43,13 +47,13 @@ form.addEventListener("submit", (e) => {
     data.get("priority"),
   );
 
-  app.addTaskToProject("inbox-01", newTask);
-  
+  app.addTaskToProject(currentView.id, newTask);
+
   form.reset();
-  renderUI();
+  renderUI(currentView);
 });
 
-// Task Container
+// ======== Task Container ========
 
 const mainDisplay = document.querySelector(".td-main");
 
@@ -91,9 +95,9 @@ mainDisplay.addEventListener("click", (e) => {
   expandedDetail.classList.toggle("hidden");
 });
 
-const pageContainer = document.querySelector(".container");
-const menu = aside();
-pageContainer.prepend(menu);
+// ========= MENU =========
+
+const menu = renderMenu();
 
 const projectForm = document.querySelector(".td-project-form");
 
@@ -106,26 +110,23 @@ projectForm.addEventListener("submit", (e) => {
   const newProject = createProject(projectName.value.trim());
 
   app.addProjectToLibrary(newProject);
-  renderMenu();
+  currentView = app.getProject(newProject.id);
+  projectForm.reset();
+  renderMenu(newProject.id);
 
   // ADD TOAST MESSAGE
 });
 
 // Menu
 
-menu.addEventListener("click", (e) => {
-  const button = e.target.closest("button");
+const container = document.querySelector(".container");
+
+container.addEventListener("click", (e) => {
+  const button = e.target.closest("aside .td-project");
 
   if (button) {
-    const projectId = button.dataset.id;
-    currentView = projectId;
-    const targetProject = app.getProject(projectId);
-    console.log(targetProject);
-    renderUI(targetProject)
-    // console.log(projectId);
-    // console.log("current view: ", currentView);
+    currentView = app.getProject(button.dataset.id);
+    renderHeader(currentView);
+    renderTasks(currentView);
   }
 });
-
-renderTasks();
-

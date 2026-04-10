@@ -1,14 +1,9 @@
-import { AppManager } from "../state.js";
-
 export function createHeader(project, { onDelete }) {
-  // project.title
-  // project.id
-  // project.taskArray
 
-  const header = document.createElement("header");
-  header.classList.add("td-main-header");
-
-  // ===== CONTAINER =====
+  const headerEl = document.createElement("header");
+  headerEl.classList.add("td-main-header");
+  
+    // ===== CONTAINER =====
   const container = document.createElement("div");
   container.classList.add("td-main-container");
 
@@ -23,7 +18,7 @@ export function createHeader(project, { onDelete }) {
 
   const totalTasks = project.taskArray ? project.taskArray.length : 0;
   const completedTasks = project.taskArray
-    ? project.taskArray.filter((task) => task.completed).length
+    ? project.taskArray.filter((task) => task.isCompleted).length
     : 0;
 
   meta.textContent = `${totalTasks} tasks · ${completedTasks} completed`;
@@ -67,16 +62,14 @@ export function createHeader(project, { onDelete }) {
   // ===== DELETE BUTTON =====
   const deleteBtn = document.createElement("button");
   deleteBtn.classList.add("td-project-delete-btn");
-  deleteBtn.dataset.id = project.id;
-  deleteBtn.textContent = "Delete Project";
+  deleteBtn.textContent = "Delete";
 
   deleteBtn.addEventListener("click", () => {
     onDelete(project.id);
-    
-  })
+  });
 
-  // ===== FINAL ASSEMBLY =====
-  header.append(container, deleteBtn);
+  container.append(title, meta, tabs);
+  headerEl.append(container, deleteBtn);
 
-  return header;
+  return headerEl; // Return the fully built element
 }

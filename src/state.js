@@ -62,8 +62,7 @@ export const AppManager = (() => {
 
   const deleteProjectfromLibrary = (projectID) => {
     if(projectID === 'inbox-01'){
-        console.log('Cannot delete Inbox');
-        return;
+        return console.log('Cannot delete Inbox');
     } 
         
     const projectIndex = projectLibrary.findIndex(

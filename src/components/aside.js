@@ -1,13 +1,57 @@
-import { AppManager } from "../state.js";
+/**
+ * Sub-component: Creates only the list items (li > button)
+ * Useful for surgical updates to the project menu.
+ */
+export function createProjectList(projects, activeId) {
+  // Use a DocumentFragment for better performance when appending multiple items
+  const fragment = document.createDocumentFragment();
 
-const app = AppManager;
+  projects.forEach((project, index) => {
+    const li = document.createElement("li");
 
-export function aside() {
-  const projects = app.getProjectLibrary();
+    const button = document.createElement("button");
+    button.classList.add("td-project");
+    button.dataset.id = project.id;
 
+    if (project.id === activeId) {
+      button.classList.add("active");
+      button.setAttribute("aria-current", "true");
+    }
+
+    // Build internal button structure
+    const dot = document.createElement("div");
+    dot.classList.add("td-project-dot");
+    dot.style.background = "#378ADD"; // You could eventually pull this from the project object
+    dot.setAttribute("aria-hidden", "true");
+
+    const name = document.createElement("span");
+    name.textContent = project.title;
+
+    const count = document.createElement("span");
+    count.classList.add("td-project-count");
+    const taskCount = project.taskArray
+    ? project.taskArray.filter((task) => !task.isCompleted).length
+    : 0;
+
+    count.textContent = taskCount;
+    count.setAttribute("aria-label", `${taskCount} tasks`);
+
+    button.append(dot, name, count);
+    li.append(button);
+    fragment.append(li);
+  });
+
+  return fragment;
+}
+
+/**
+ * Main Component: Creates the entire Sidebar shell.
+ * Called once during initial page load.
+ */
+export function aside(projects) {
   const asideEl = document.createElement("aside");
 
-  // ===== TOP SECTION =====
+  // ===== TOP SECTION (Logo, Label, List) =====
   const top = document.createElement("div");
   top.classList.add("td-sidebar-top");
 
@@ -22,51 +66,15 @@ export function aside() {
   const ul = document.createElement("ul");
   ul.classList.add("td-project-menu");
 
-  projects.forEach((project, index) => {
-    const li = document.createElement("li");
-
-    const button = document.createElement("button");
-    button.classList.add("td-project");
-
-    if (index === 0) {
-      button.classList.add("active");
-      button.setAttribute("aria-current", "true");
-      button.setAttribute("data-id", project.id);
-    }
-
-    button.dataset.id = project.id;
-
-    // button.addEventListener("click", () => {
-    //     let activeBtn = ul.querySelector('.td-project.active')
-    //     if(activeBtn){
-    //         activeBtn.classList.remove('active');
-    //     }
-    //     button.classList.add('active');
-    // })
-
-    const dot = document.createElement("div");
-    dot.classList.add("td-project-dot");
-    dot.style.background = "#378ADD";
-    dot.setAttribute("aria-hidden", "true");
-
-    const name = document.createElement("span");
-    name.textContent = project.title;
-
-    const count = document.createElement("span");
-    count.classList.add("td-project-count");
-
-    const taskCount = project.taskArray ? project.taskArray.length : 0;
-    count.textContent = taskCount;
-    count.setAttribute("aria-label", `${taskCount} tasks`);
-
-    button.append(dot, name, count);
-    li.append(button);
-    ul.append(li);
-  });
+  // Initial population of the list
+  if(!projects) {
+    return console.log('cannot find retrieve projects')
+  }
+  ul.append(createProjectList(projects));
 
   top.append(logo, sectionLabel, ul);
 
-  // ===== BOTTOM SECTION =====
+  // ===== BOTTOM SECTION (Project Form) =====
   const bottom = document.createElement("div");
   bottom.classList.add("td-sidebar-bottom");
 
@@ -98,5 +106,3 @@ export function aside() {
 
   return asideEl;
 }
-
-const projectSection = document.querySelector('.td-project-menu');

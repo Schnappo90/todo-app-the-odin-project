@@ -3,7 +3,7 @@ import { renderMenu } from "./renderAside.js";
 import { renderHeader } from "./renderHeader.js";
 
 export function renderUI(project) {
-    renderTasks();
-    renderMenu();
+    renderTasks(project);
+    renderMenu(project.id);
     renderHeader(project);
 }
