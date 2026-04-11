@@ -154,6 +154,7 @@ export const AppManager = (() => {
     if (!targetTask) return console.warn("No task found");
 
     targetTask.isCompleted = status;
+    console.log("Saving to local storage. New status:", targetTask.isCompleted);
     saveToLocal(projectLibrary);
   };
 

@@ -14,27 +14,28 @@ import { createTaskForm } from "./components/form.js";
 
 const app = AppManager;
 app.checkInboxObjectCreation();
-const projects = app.getProjectLibrary();
-
-let currentView = app.getProject("inbox-01");
 
 const saveView = (project) => {
-  localStorage.setItem("currentView", JSON.stringify(project));
+  localStorage.setItem("lastSelectedView", JSON.stringify(project));
 }
 
-const loadView = () => {
-  const view = localStorage.getItem("currentView");
-  if(!view) return [];
+const fetchSavedView = () => {
+  const view = localStorage.getItem("lastSelectedView");
+  if(!view) return null;
 
   try {
     return JSON.parse(view);
   } catch (error) {
-    console.log("Cannot retrieve view", error.message);
-    return [];
+      return null;
   }
 }
-
 let lastTabSelected;
+
+const savedView = fetchSavedView();
+let currentView = savedView 
+  ? app.getProject(savedView.id)  // get live data using the saved ID
+  : app.getProject("inbox-01");
+
 
 // ======== Initialise Header Element ========
 
@@ -72,14 +73,13 @@ mainEl.addEventListener("click", (e) => {
 
   const openTaskForm = e.target.closest(".td-project-add-task-btn");
   const overlay = document.querySelector(".overlay");
-  const formEl = createTaskForm(projects, currentView.id);
+  const formEl = createTaskForm(app.getProjectLibrary(), currentView.id);
   if (openTaskForm) {
     const appContainer = document.querySelector(".container");
     appContainer.append(formEl);
     formEl.classList.add("active");
     overlay.classList.add("active");
   }
-
   const overlayActive = document.querySelector(".overlay");
   overlayActive.addEventListener("click", () => {
     formEl.classList.remove("active");
@@ -107,11 +107,14 @@ renderTasks(currentView);
 
 // ======== Form Element ========
 
-const form = document.getElementById("todo-form");
-if (form) {
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+// const form = document.querySelector(".container");
 
+
+document.addEventListener("submit", (e) => {
+  if (e.target.id === "todo-form") {
+    e.preventDefault();
+    const form = e.target;
+    
     const projectSelect = form.querySelector("#project");
     const selectedOption = projectSelect.options[projectSelect.selectedIndex];
     const targetProjectId = selectedOption.dataset.id;
@@ -123,71 +126,64 @@ if (form) {
       data.get("description"),
       data.get("notes"),
       data.get("dueDate"),
-      data.get("priority"),
+      data.get("priority")
     );
-
-    console.log(data.get("project"));
-    console.log(data.get("project"));
 
     app.addTaskToProject(targetProjectId, newTask);
 
     form.reset();
-    renderUI(currentView);
-    onFormSubmit();
-  });
-}
+    renderUI(app.getProject(targetProjectId)); // Re-render the project the task was added to
+    onFormSubmit(); // Close the modal
+  }
+});
+
 
 // ======== Task Container ========
 
 // Checkbox event listener
-const mainDisplay = document.querySelector(".td-main");
-mainDisplay.addEventListener("change", (e) => {
+document.addEventListener("click", (e) => {
+  
+  // 1. Handle Checkboxes
   const checkbox = e.target.closest('input[type="checkbox"]');
-  console.log(checkbox);
-  renderUI(currentView);
-});
+  if (checkbox) {
+    const taskEl = checkbox.closest(".td-task");
+    if (taskEl) {
+      const { taskid, projectid } = taskEl.dataset;
+      console.log(app.getProject(projectid));
+      app.changeCompletedStatus(taskid, projectid, checkbox.checked);
+      // Optional: If you want immediate visual feedback without a full UI refresh:
+      renderUI(app.getProject(projectid)); 
+    }
+    return;
+  }
 
-mainDisplay.addEventListener("click", (e) => {
+  // 2. Handle Task Container clicks (Delete, Expand)
   const taskEl = e.target.closest(".td-task");
   if (!taskEl) return;
 
-  // 1. DELETE
+  // DELETE
   const deleteBtn = e.target.closest(".delete-btn");
   if (deleteBtn) {
-    const taskId = taskEl.dataset.taskid;
-    const projectId = taskEl.dataset.projectid;
-
-    app.deleteTask(taskId, projectId);
-
+    app.deleteTask(taskEl.dataset.taskid, taskEl.dataset.projectid);
     taskEl.remove();
     return;
   }
 
-  // 2. EDIT (placeholder)
-  const editBtn = e.target.closest(".edit-btn");
-  if (editBtn) {
+  // EDIT
+  if (e.target.closest(".edit-btn")) {
     console.log("edit clicked");
     return;
   }
 
-  // 3. CHECKBOX (ignore toggle)
-  const checkbox = e.target.closest('input[type="checkbox"]');
-  if (checkbox) {
-    const status = checkbox.checked;
-    const taskId = taskEl.dataset.taskid;
-    const projectId = taskEl.dataset.projectid;
-    app.changeCompletedStatus(taskId, projectId, status);
-    return;
-  }
-
-  // 4. TOGGLE EXPAND
+  // TOGGLE EXPAND (only if not clicking a button/checkbox)
   const expandedDetail = taskEl.querySelector(".td-expanded-detail");
-  expandedDetail.classList.toggle("hidden");
+  if (expandedDetail && !e.target.closest("button") && !e.target.closest("input")) {
+    expandedDetail.classList.toggle("hidden");
+  }
 });
-
 // ========= MENU =========
 
-const menu = renderMenu();
+const menu = renderMenu(currentView.id);
 
 const projectForm = document.querySelector(".td-project-form");
 
@@ -200,10 +196,14 @@ projectForm.addEventListener("submit", (e) => {
   const newProject = createProject(projectName.value.trim());
 
   app.addProjectToLibrary(newProject);
-  currentView = app.getProject(newProject.id);
-  projectForm.reset();
-  renderMenu(newProject.id);
 
+  currentView = app.getProject(newProject.id);
+  saveView(currentView);
+
+  projectForm.reset();
+
+  renderMenu(newProject.id);
+  renderUI(currentView);
   // ADD TOAST MESSAGE
 });
 
@@ -216,6 +216,7 @@ container.addEventListener("click", (e) => {
 
   if (button) {
     currentView = app.getProject(button.dataset.id);
+    saveView(currentView)
     renderHeader(currentView);
     renderTasks(currentView);
   }

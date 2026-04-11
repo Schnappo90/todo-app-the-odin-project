@@ -1,9 +1,12 @@
+//aside.js
+
 /**
  * Sub-component: Creates only the list items (li > button)
  * Useful for surgical updates to the project menu.
  */
+
 export function createProjectList(projects, activeId) {
-  // Use a DocumentFragment for better performance when appending multiple items
+
   const fragment = document.createDocumentFragment();
 
   projects.forEach((project, index) => {

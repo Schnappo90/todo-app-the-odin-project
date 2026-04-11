@@ -1,8 +1,5 @@
-import { AppManager } from "./state.js";
+//renderTasks.js
 import { createTaskElement } from "./components/createTask.js";
-
-const app = AppManager;
-const projects = app.getProjectLibrary();
 
 export function renderTasks(project) {
   const mainDisplay = document.querySelector(".td-main");

@@ -1,6 +1,9 @@
+//createTask.js
 import { formatDate } from "../utils/dateHelpers.js";
 // 
 export function createTaskElement(task, taskID, projectID) {
+  console.log("Rendering task:", task.title, "| isCompleted:", task.isCompleted, "| type:", typeof task.isCompleted);
+
   const formattedDate = formatDate(task.dueDate);
   // Outer container
   const taskEl = document.createElement("li");
@@ -17,6 +20,8 @@ export function createTaskElement(task, taskID, projectID) {
   checkbox.name = "task-complete";
   checkbox.id = `task-complete-${taskID}`;
   checkbox.checked = task.isCompleted;
+  checkbox.checked = !!task.isCompleted;
+  checkbox.defaultChecked = !!task.isCompleted;
 
   const label = document.createElement("label");
   label.setAttribute("for", `task-complete-${taskID}`);

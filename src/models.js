@@ -1,3 +1,4 @@
+//models.js
 export function createProject(title, id = self.crypto.randomUUID(), taskArray = []){
   return {
     title,
@@ -15,7 +16,7 @@ export function createTask(title, description, notes, dueDate, priority) {
     dueDate, 
     priority, 
     id, 
-    completed:false,
+    isCompleted:false,
     projectID: "",
   }
 }
