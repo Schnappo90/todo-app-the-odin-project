@@ -29,9 +29,17 @@ export function createProjectList(projects, activeId) {
 
     const count = document.createElement("span");
     count.classList.add("td-project-count");
-    const taskCount = project.taskArray
-    ? project.taskArray.filter((task) => !task.isCompleted).length
-    : 0;
+    const taskCount = projectCount(project)
+
+    function projectCount(project) {
+      const count = project.taskArray.filter((task) => !task.isCompleted).length;
+      if(count > 0){
+        return count
+      } else {
+        return ""
+      }
+  
+    }
 
     count.textContent = taskCount;
     count.setAttribute("aria-label", `${taskCount} tasks`);

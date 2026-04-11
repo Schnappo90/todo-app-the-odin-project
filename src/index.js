@@ -8,12 +8,16 @@ import { createHeader } from "./components/header.js";
 import { renderMenu } from "./renderAside.js";
 import { renderHeader } from "./renderHeader.js";
 import { renderUI } from "./renderUI.js";
+import { filterCompletedTasksV2 } from "./taskFilters.js";
+import { filterActiveTasks } from "./taskFilters.js";
+import { createTaskForm } from "./components/form.js";
 
 const app = AppManager;
 app.checkInboxObjectCreation();
 const projects = app.getProjectLibrary();
 
 let currentView = app.getProject("inbox-01");
+let lastTabSelected;
 
 // ======== Initialise Header Element ========
 
@@ -25,17 +29,45 @@ const header = createHeader(currentView, {
   },
 });
 mainEl.prepend(header);
+const formEl = createTaskForm(projects, currentView.id)
+mainEl.append(formEl);
+
+mainEl.addEventListener("click", (e) => {
+  const filterAll = e.target.closest(".all-filter");
+  if (filterAll) {
+    console.log(currentView.taskArray)
+    renderTasks(currentView);
+    lastTabSelected = 'all-filter'
+  }
+
+  const filterActive = e.target.closest(".active-filter");
+  if (filterActive) {
+    const filteredData = filterActiveTasks(currentView);
+    renderTasks(filteredData);
+    lastTabSelected = 'active-filter'
+  }
+
+  const filterCompleted = e.target.closest(".completed-filter");
+  if (filterCompleted) {
+    const filteredData = filterCompletedTasksV2(currentView);
+    renderTasks(filteredData);
+    lastTabSelected = 'completed-filter'
+  }
+});
 
 // ======== Initialise Tasks Element ========
 
 renderTasks(currentView);
-
 
 // ======== Form Element ========
 
 const form = document.getElementById("todo-form");
 form.addEventListener("submit", (e) => {
   e.preventDefault();
+
+  const projectSelect = form.querySelector("#project");
+  const selectedOption = projectSelect.options[projectSelect.selectedIndex];
+  const targetProjectId = selectedOption.dataset.id;
 
   const data = new FormData(form);
 
@@ -47,7 +79,10 @@ form.addEventListener("submit", (e) => {
     data.get("priority"),
   );
 
-  app.addTaskToProject(currentView.id, newTask);
+  console.log(data.get("project"))
+  console.log(data.get("project"))
+
+  app.addTaskToProject(targetProjectId, newTask);
 
   form.reset();
   renderUI(currentView);
@@ -55,7 +90,14 @@ form.addEventListener("submit", (e) => {
 
 // ======== Task Container ========
 
+
+// Checkbox event listener
 const mainDisplay = document.querySelector(".td-main");
+mainDisplay.addEventListener('change', (e) => {
+  const checkbox = e.target.closest('input[type="checkbox"]');
+  console.log(checkbox);
+  renderUI(currentView)
+})
 
 mainDisplay.addEventListener("click", (e) => {
   const taskEl = e.target.closest(".td-task");

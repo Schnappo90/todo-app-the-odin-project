@@ -9,38 +9,47 @@
 
 <body>
     <div class="container">
-        
+
         <main>
-            <div class="form-container">
+            <!-- <div class="form-container hidden">
                 <form id="todo-form" aria-labelledby="form-title">
                     <h2 class="form-title">Add a new task</h2>
 
-                    <!-- Title -->
+
                     <div class="form-group">
                         <label for="title">Title</label>
                         <input type="text" id="title" name="title" required aria-required="true" />
                     </div>
 
-                    <!-- Description -->
+
                     <div class="form-group">
                         <label for="description">Description</label>
                         <textarea id="description" name="description" rows="4"></textarea>
                     </div>
 
-                    <!-- Notes -->
 
                     <div class="form-group">
                         <label for="notes">Notes</label>
                         <textarea id="notes" name="notes" rows="4"></textarea>
                     </div>
 
-                    <!-- Due Date -->
+                    <div class="form-group">
+                            <label for="project">Project</label>
+                            <select id="project" name="project">
+                                <option data-id="inbox-01" value="Inbox" selected aria-selected="true">Inbox</option>
+                                <option value="saab" aria-selected="false">Saab</option>
+                                <option value="fiat" aria-selected="false">Fiat</option>
+                                <option value="audi" aria-selected="false">Audi</option>
+                            </select>
+                    </div>
+
+
                     <div class="form-group">
                         <label for="due-date">Due date</label>
                         <input type="date" id="due-date" name="dueDate" required aria-required="true" />
                     </div>
 
-                    <!-- Priority -->
+
                     <fieldset>
                         <legend>Priority</legend>
 
@@ -62,14 +71,14 @@
                         </div>
                     </fieldset>
 
-                    <!-- Submit -->
+
                     <button type="submit">Add task</button>
                 </form>
-            </div>
+            </div> -->
 
             <!-- Header Element -->
             <!-- <header class="td-main-header"> -->
-                <!-- <div class="td-main-container">
+            <!-- <div class="td-main-container">
                     <h1 class="td-main-title">Inbox</h1>
                     <div class="td-main-meta">4 tasks · 1 completed</div>
                     <ul class="td-tabs">

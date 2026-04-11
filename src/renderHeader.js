@@ -2,6 +2,7 @@
 import { createHeader } from "./components/header.js";
 import { AppManager } from "./state.js";
 import { renderUI } from "./renderUI.js"; 
+import { filterCompletedTasks } from "./taskFilters.js";
 
 export function renderHeader(project) {
   const mainEl = document.querySelector("main");
@@ -13,6 +14,7 @@ export function renderHeader(project) {
     // After delete, default to the first project (Inbox)
     renderUI(library[0]); 
   };
+
 
   const newHeader = createHeader(project, { onDelete: deleteHandler });
 

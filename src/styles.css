@@ -161,7 +161,8 @@ legend {
 }
 
 #todo-form input,
-#todo-form textarea
+#todo-form textarea,
+#todo-form select
  {
     border-radius: 6px;
     border: 1px solid lightgray;
@@ -276,18 +277,23 @@ aside {
     margin-block-end: 1rem;
 }
 
-.td-project-delete-btn {
-    background-color: rgb(255, 223, 223);
-    color: rgb(131, 0, 0);
+.td-project-delete-btn,
+.td-project-add-task-btn {
     border-radius: 5px;
     cursor: pointer;
     padding: 0.25rem 0.5rem;
     margin-bottom: 2px;
 }
 
+.td-project-delete-btn {
+    background-color: rgb(255, 223, 223);
+    color: rgb(131, 0, 0);
+}
+
 .td-main-meta,
 .td-tabs,
-.td-project-delete-btn {
+.td-project-delete-btn,
+.td-project-add-task-btn {
     font-size: 12px;
 }
 
@@ -460,6 +466,15 @@ input[type="checkbox"]:checked ~ .custom-checkbox {
     background-color: rgb(120, 201, 117);
     border-color: green;
 }
+
+/* Find the list item that HAS a checked checkbox inside it, 
+then style the title within that list item.
+*/
+.td-task:has(.td-checkbox input:checked) .td-task-title {
+    text-decoration: line-through;
+    color: #888;
+}
+
 
 .custom-checkbox svg {
     opacity: 0;
