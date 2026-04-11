@@ -142,7 +142,45 @@ h6 {
     grid-template-columns: auto 1fr;
 }
 
+.overlay {
+    position: fixed; 
+    inset: 0;       
+    z-index: 1;  
+    background-color: rgba(0, 0, 0, 0.247); 
+    transition: opacity 0.1s;
+    opacity: 0;
+    pointer-events: none; /* Keeps clicks going through when hidden */
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: all; /* Blocks clicks when active */
+}
+
 /* To-Do Form Styling */
+
+.form-container {
+  background-color: white;
+  box-shadow: 0px 10px 20px 0px rgba(0, 0, 0, 0.08);
+  padding: 20px 10px;
+  border-radius: 1rem;
+  width: 450px;
+  pointer-events: none;
+  position: fixed;
+  opacity: 0;
+  visibility: hidden;
+  top: 50%;
+  left: 50%;
+  z-index: 2; 
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.form-container.active {
+    pointer-events: all;
+    opacity: 1;
+    visibility: visible;
+}
 
 #todo-form {
     margin: 20px;
@@ -277,19 +315,6 @@ aside {
     margin-block-end: 1rem;
 }
 
-.td-project-delete-btn,
-.td-project-add-task-btn {
-    border-radius: 5px;
-    cursor: pointer;
-    padding: 0.25rem 0.5rem;
-    margin-bottom: 2px;
-}
-
-.td-project-delete-btn {
-    background-color: rgb(255, 223, 223);
-    color: rgb(131, 0, 0);
-}
-
 .td-main-meta,
 .td-tabs,
 .td-project-delete-btn,
@@ -302,9 +327,47 @@ aside {
     gap: 0.15rem;
 }
 
+.td-project-action-btn-group {
+    display: flex;
+}
+
 .td-tabs button {
     padding: 0.25rem 1rem;
 }
+
+.td-project-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.td-project-btn svg {
+    height: 15px;
+    width: 15px;
+}
+
+.td-project-delete-btn,
+.td-project-add-task-btn {
+    border-radius: 50px;
+    cursor: pointer;
+    padding: 0.35rem 0.5rem;
+    margin-bottom: 2px;
+    line-height: initial;
+    font-weight: 600;
+}
+
+.td-project-delete-btn {
+    /* background-color: rgb(255, 223, 223); */
+    color: rgb(131, 0, 0);
+    fill: rgb(131, 0, 0);
+}
+
+.td-project-add-task-btn {
+    color: gray;
+}
+
+/* ======MAIN DISPLAY======== */
 
 .display {
     margin-block: var(--spacing-md);

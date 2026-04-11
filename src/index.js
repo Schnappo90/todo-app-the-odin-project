@@ -17,6 +17,23 @@ app.checkInboxObjectCreation();
 const projects = app.getProjectLibrary();
 
 let currentView = app.getProject("inbox-01");
+
+const saveView = (project) => {
+  localStorage.setItem("currentView", JSON.stringify(project));
+}
+
+const loadView = () => {
+  const view = localStorage.getItem("currentView");
+  if(!view) return [];
+
+  try {
+    return JSON.parse(view);
+  } catch (error) {
+    console.log("Cannot retrieve view", error.message);
+    return [];
+  }
+}
+
 let lastTabSelected;
 
 // ======== Initialise Header Element ========
@@ -28,32 +45,61 @@ const header = createHeader(currentView, {
     renderUI(id);
   },
 });
+
 mainEl.prepend(header);
-const formEl = createTaskForm(projects, currentView.id)
-mainEl.append(formEl);
 
 mainEl.addEventListener("click", (e) => {
   const filterAll = e.target.closest(".all-filter");
   if (filterAll) {
-    console.log(currentView.taskArray)
+    console.log(currentView.taskArray);
     renderTasks(currentView);
-    lastTabSelected = 'all-filter'
+    lastTabSelected = "all-filter";
   }
 
   const filterActive = e.target.closest(".active-filter");
   if (filterActive) {
     const filteredData = filterActiveTasks(currentView);
     renderTasks(filteredData);
-    lastTabSelected = 'active-filter'
+    lastTabSelected = "active-filter";
   }
 
   const filterCompleted = e.target.closest(".completed-filter");
   if (filterCompleted) {
     const filteredData = filterCompletedTasksV2(currentView);
     renderTasks(filteredData);
-    lastTabSelected = 'completed-filter'
+    lastTabSelected = "completed-filter";
   }
+
+  const openTaskForm = e.target.closest(".td-project-add-task-btn");
+  const overlay = document.querySelector(".overlay");
+  const formEl = createTaskForm(projects, currentView.id);
+  if (openTaskForm) {
+    const appContainer = document.querySelector(".container");
+    appContainer.append(formEl);
+    formEl.classList.add("active");
+    overlay.classList.add("active");
+  }
+
+  const overlayActive = document.querySelector(".overlay");
+  overlayActive.addEventListener("click", () => {
+    formEl.classList.remove("active");
+    overlay.classList.remove("active");
+  });
 });
+
+function onFormSubmit() {
+  const overlay = document.querySelector(".overlay.active");
+  const activeFormContainer = document.querySelector(".form-container.active");
+
+  if (activeFormContainer) {
+    activeFormContainer.classList.remove("active");
+  }
+  if (overlay) {
+    overlay.classList.remove("active");
+  }
+}
+
+//add click listener on BG for closing the form
 
 // ======== Initialise Tasks Element ========
 
@@ -62,42 +108,44 @@ renderTasks(currentView);
 // ======== Form Element ========
 
 const form = document.getElementById("todo-form");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
+if (form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
 
-  const projectSelect = form.querySelector("#project");
-  const selectedOption = projectSelect.options[projectSelect.selectedIndex];
-  const targetProjectId = selectedOption.dataset.id;
+    const projectSelect = form.querySelector("#project");
+    const selectedOption = projectSelect.options[projectSelect.selectedIndex];
+    const targetProjectId = selectedOption.dataset.id;
 
-  const data = new FormData(form);
+    const data = new FormData(form);
 
-  const newTask = createTask(
-    data.get("title"),
-    data.get("description"),
-    data.get("notes"),
-    data.get("dueDate"),
-    data.get("priority"),
-  );
+    const newTask = createTask(
+      data.get("title"),
+      data.get("description"),
+      data.get("notes"),
+      data.get("dueDate"),
+      data.get("priority"),
+    );
 
-  console.log(data.get("project"))
-  console.log(data.get("project"))
+    console.log(data.get("project"));
+    console.log(data.get("project"));
 
-  app.addTaskToProject(targetProjectId, newTask);
+    app.addTaskToProject(targetProjectId, newTask);
 
-  form.reset();
-  renderUI(currentView);
-});
+    form.reset();
+    renderUI(currentView);
+    onFormSubmit();
+  });
+}
 
 // ======== Task Container ========
 
-
 // Checkbox event listener
 const mainDisplay = document.querySelector(".td-main");
-mainDisplay.addEventListener('change', (e) => {
+mainDisplay.addEventListener("change", (e) => {
   const checkbox = e.target.closest('input[type="checkbox"]');
   console.log(checkbox);
-  renderUI(currentView)
-})
+  renderUI(currentView);
+});
 
 mainDisplay.addEventListener("click", (e) => {
   const taskEl = e.target.closest(".td-task");

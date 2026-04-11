@@ -61,24 +61,27 @@ export function createHeader(project, { onDelete }) {
   container.append(title, meta, tabs);
 
   // ===== Add Task BUTTON =====
+  const actionBtnGroup = document.createElement('div');
+  actionBtnGroup.classList.add('td-project-action-btn-group');
+
   const addTaskBtn = document.createElement("button");
-  addTaskBtn.classList.add("td-project-add-task-btn");
-  addTaskBtn.textContent = "Add Task";
+  addTaskBtn.classList.add("td-project-add-task-btn", "td-project-btn");
+  addTaskBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>plus</title><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" /></svg> Add Task`;
 
   addTaskBtn.addEventListener("click", () => {
     // onDelete(project.id);
   });
   // ===== DELETE BUTTON =====
   const deleteBtn = document.createElement("button");
-  deleteBtn.classList.add("td-project-delete-btn");
-  deleteBtn.textContent = "Delete";
+  deleteBtn.classList.add("td-project-delete-btn", "td-project-btn");
+  deleteBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>delete</title><path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" /></svg> Delete`;
 
   deleteBtn.addEventListener("click", () => {
     onDelete(project.id);
   });
-
+  actionBtnGroup.append(addTaskBtn, deleteBtn)
   container.append(title, meta, tabs);
-  headerEl.append(container, addTaskBtn, deleteBtn);
+  headerEl.append(container, actionBtnGroup);
 
   return headerEl; // Return the fully built element
 }
