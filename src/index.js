@@ -11,31 +11,33 @@ import { renderUI } from "./renderUI.js";
 import { filterCompletedTasksV2 } from "./taskFilters.js";
 import { filterActiveTasks } from "./taskFilters.js";
 import { createTaskForm } from "./components/form.js";
+import { showToast } from "./components/toast.js";
+import { createEditTaskForm } from "./components/editForm.js";
+import { deleteModal } from "./components/deleteModal.js";
 
 const app = AppManager;
 app.checkInboxObjectCreation();
 
 const saveView = (project) => {
   localStorage.setItem("lastSelectedView", JSON.stringify(project));
-}
+};
 
 const fetchSavedView = () => {
   const view = localStorage.getItem("lastSelectedView");
-  if(!view) return null;
+  if (!view) return null;
 
   try {
     return JSON.parse(view);
   } catch (error) {
-      return null;
+    return null;
   }
-}
+};
 let lastTabSelected;
 
 const savedView = fetchSavedView();
-let currentView = savedView 
-  ? app.getProject(savedView.id)  // get live data using the saved ID
+let currentView = savedView
+  ? app.getProject(savedView.id) // get live data using the saved ID
   : app.getProject("inbox-01");
-
 
 // ======== Initialise Header Element ========
 
@@ -44,6 +46,7 @@ const header = createHeader(currentView, {
   onDelete: (id) => {
     app.deleteProjectfromLibrary(id);
     renderUI(id);
+    showToast("Task deleted");
   },
 });
 
@@ -99,22 +102,18 @@ function onFormSubmit() {
   }
 }
 
-//add click listener on BG for closing the form
-
 // ======== Initialise Tasks Element ========
 
 renderTasks(currentView);
 
 // ======== Form Element ========
 
-// const form = document.querySelector(".container");
-
 
 document.addEventListener("submit", (e) => {
   if (e.target.id === "todo-form") {
     e.preventDefault();
     const form = e.target;
-    
+
     const projectSelect = form.querySelector("#project");
     const selectedOption = projectSelect.options[projectSelect.selectedIndex];
     const targetProjectId = selectedOption.dataset.id;
@@ -126,7 +125,7 @@ document.addEventListener("submit", (e) => {
       data.get("description"),
       data.get("notes"),
       data.get("dueDate"),
-      data.get("priority")
+      data.get("priority"),
     );
 
     app.addTaskToProject(targetProjectId, newTask);
@@ -134,15 +133,49 @@ document.addEventListener("submit", (e) => {
     form.reset();
     renderUI(app.getProject(targetProjectId)); // Re-render the project the task was added to
     onFormSubmit(); // Close the modal
+    showToast("Task added");
+  }
+
+  if (e.target.id === "edit-todo-form") {
+    e.preventDefault();
+    const form = e.target;
+    const projectSelect = document.getElementById('project');
+    const selectedOption = projectSelect.options[projectSelect.selectedIndex];
+    const selectedProjectId = selectedOption.dataset.id;
+
+
+    const projectId = e.target.dataset.projectid;
+    const taskId = e.target.dataset.taskid;
+
+    const data = new FormData(form)
+    
+    const newObj = {
+      title: data.get("title"),
+      description: data.get('description'),
+      notes: data.get("notes"),
+      dueDate: data.get("dueDate"),
+      priority: data.get("priority"),
+    }
+
+    console.log("project choice: ", selectedOption)
+    console.log("project choice: ", selectedProjectId)
+
+
+
+    app.editTask(projectId, taskId, newObj);
+    if(selectedProjectId !== projectId) {
+      app.transferTask(projectId, taskId, selectedProjectId);
+    }
+    renderUI(app.getProject(projectId)); // Re-render the project the task was added to
+    onFormSubmit(); // Close the modal
+    showToast("Task updated");
   }
 });
-
 
 // ======== Task Container ========
 
 // Checkbox event listener
 document.addEventListener("click", (e) => {
-  
   // 1. Handle Checkboxes
   const checkbox = e.target.closest('input[type="checkbox"]');
   if (checkbox) {
@@ -152,9 +185,33 @@ document.addEventListener("click", (e) => {
       console.log(app.getProject(projectid));
       app.changeCompletedStatus(taskid, projectid, checkbox.checked);
       // Optional: If you want immediate visual feedback without a full UI refresh:
-      renderUI(app.getProject(projectid)); 
+      renderUI(app.getProject(projectid));
     }
     return;
+  }
+
+// ======DELETE PROJECT BUTTON======
+
+const projectDelete = e.target.closest('.td-project-delete-btn');
+if(projectDelete) {
+  
+}
+
+//===== Add Project Button =====
+    const addProjectBtn = e.target.closest('.td-open-project-form');
+  if(addProjectBtn) {
+    const form = document.querySelector('.td-project-form');
+    const input = document.querySelector('#project-name');
+    form.classList.toggle('hidden');
+    input.focus();
+    if(form.classList.contains('hidden')) {
+      addProjectBtn.textContent = "+ New project";
+      addProjectBtn.classList.remove('close');
+    } else {
+      addProjectBtn.textContent = "- Close";
+      addProjectBtn.classList.add('close');
+    }
+
   }
 
   // 2. Handle Task Container clicks (Delete, Expand)
@@ -171,13 +228,42 @@ document.addEventListener("click", (e) => {
 
   // EDIT
   if (e.target.closest(".edit-btn")) {
-    console.log("edit clicked");
+    const projectID = e.target.closest('.td-task').dataset.projectid;
+    const taskID = e.target.closest('.td-task').dataset.taskid;
+    const overlay = document.querySelector('.overlay');
+    const appContainer = document.querySelector('.container');
+    
+    const existingForm = document.querySelector('.form-container')
+    if(existingForm){
+      existingForm.remove();
+    }
+
+    const editForm = createEditTaskForm(app.getProjectLibrary(),projectID, app.getTask(taskID, projectID));
+    editForm.classList.add("active");
+    overlay.classList.add("active");
+    appContainer.append(editForm);
+
     return;
   }
 
+    const overlayActive = document.querySelector(".overlay");
+      overlayActive.addEventListener("click", () => {
+        const formEl = document.querySelector('.form-container.active');
+        if(formEl){
+          formEl.classList.remove('active');
+          formEl.remove();
+        }
+      overlayActive.classList.remove("active");
+  });
+
   // TOGGLE EXPAND (only if not clicking a button/checkbox)
   const expandedDetail = taskEl.querySelector(".td-expanded-detail");
-  if (expandedDetail && !e.target.closest("button") && !e.target.closest("input")) {
+  if (
+    expandedDetail &&
+    !e.target.closest("button") &&
+    !e.target.closest("input") &&
+    !e.target.closest(".td-checkbox")
+  ) {
     expandedDetail.classList.toggle("hidden");
   }
 });
@@ -204,7 +290,7 @@ projectForm.addEventListener("submit", (e) => {
 
   renderMenu(newProject.id);
   renderUI(currentView);
-  // ADD TOAST MESSAGE
+  showToast("Project added");
 });
 
 // Menu
@@ -216,8 +302,11 @@ container.addEventListener("click", (e) => {
 
   if (button) {
     currentView = app.getProject(button.dataset.id);
-    saveView(currentView)
+    saveView(currentView);
     renderHeader(currentView);
     renderTasks(currentView);
   }
 });
+
+
+// container.append(deleteModal())

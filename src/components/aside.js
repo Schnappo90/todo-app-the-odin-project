@@ -97,6 +97,7 @@ export function aside(projects) {
   const form = document.createElement("form");
   form.classList.add("td-project-form");
   form.setAttribute("action", "#");
+  form.classList.add('hidden');
 
   const input = document.createElement("input");
   input.type = "text";

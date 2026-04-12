@@ -143,7 +143,8 @@ h6 {
     grid-template-columns: auto 1fr;
 }
 
-.overlay {
+.overlay,
+.delete-overlay {
     position: fixed;
     inset: 0;
     z-index: 1;
@@ -154,7 +155,8 @@ h6 {
     /* Keeps clicks going through when hidden */
 }
 
-.overlay.active {
+.overlay.active,
+.delete-overlay.active  {
     opacity: 1;
     pointer-events: all;
     /* Blocks clicks when active */
@@ -185,7 +187,8 @@ h6 {
     visibility: visible;
 }
 
-#todo-form {
+#todo-form,
+#edit-todo-form {
     margin: 20px;
     display: grid;
     gap: 12px;
@@ -203,13 +206,17 @@ legend {
 
 #todo-form input,
 #todo-form textarea,
-#todo-form select {
+#todo-form select,
+#edit-todo-form input,
+#edit-todo-form textarea,
+#edit-todo-form select {
     border-radius: 6px;
     border: 1px solid lightgray;
     padding-inline: 1rem;
 }
 
-#todo-form button {
+#todo-form button,
+#edit-todo-form button {
     width: 100%;
     background-color: rgb(244, 241, 241);
     padding: 0.25rem;
@@ -416,6 +423,8 @@ aside {
     gap: 0.5rem;
     font-size: 11px;
     padding-bottom: 0.5rem;
+    display: flex;
+    align-items: flex-start;
 }
 
 .td-due {
@@ -429,6 +438,8 @@ aside {
     padding: 0.1rem 0.4rem;
     border-radius: 10px;
     font-weight: 500;
+    display: flex;
+    align-items: center;
 }
 
 .td-p-low {
@@ -531,7 +542,7 @@ input[type="checkbox"]:hover~.custom-checkbox svg {
 }
 
 input[type="checkbox"]:checked~.custom-checkbox {
-    background-color: rgb(120, 201, 117);
+    background-color: green;
     border-color: green;
 }
 
@@ -618,4 +629,53 @@ input[type="checkbox"] {
 .toast-container svg {
     max-height: 20px;
     max-width: 20px;
+}
+
+.close,
+.urgent {
+    color: rgb(124, 0, 0);
+    border-color: rgba(124, 0, 0, 0.399);
+}
+
+
+/* =====Delete Modal====== */
+
+.delete-modal {
+  padding: 2rem;
+  border-radius: 5px;
+  position: absolute;
+  z-index: 4;
+  background-color: white;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+}
+
+.delete-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.delete-modal span {
+    font-size: 14px;
+}
+
+.delete-btn-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.delete-btn-group button {
+  padding: 0.5rem;
+  min-width: 100px;
+  border: none;
+  border-radius: 5px;
+  background-color: rgb(242, 242, 242);
+  font-size: 14px;
+}
+
+.delete-btn-group .delete-btn {
+    background-color: rgb(255, 217, 223);
 }

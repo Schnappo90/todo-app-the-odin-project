@@ -14,3 +14,25 @@ export function createToastElement(msg) {
 
     return toastContainer
 }
+
+export function showToast(msg) {
+  const appContainer = document.querySelector(".container");
+  const toast = createToastElement(msg);
+  
+  appContainer.append(toast);
+
+  const remove = () => {
+    if (toast.parentNode) {
+      toast.remove();
+    }
+  };
+
+  const timeoutId = setTimeout(remove, 4000);
+
+  toast.addEventListener("click", (e) => {
+    if (e.target.closest("button")) {
+      clearTimeout(timeoutId); 
+      remove();
+    }
+  });
+}

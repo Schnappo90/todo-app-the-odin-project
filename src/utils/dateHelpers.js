@@ -11,6 +11,12 @@ import {
   endOfDay,
 } from "date-fns";
 
+export function formatDateFormal(date) {
+  if (!date) return "No due date";
+  const dateObject = parseISO(date);
+  return format(dateObject, "dd/MM/yyyy");
+}
+
 export function formatDate(date) {
   if (!date) return "No due date";
   const dateObject = parseISO(date);

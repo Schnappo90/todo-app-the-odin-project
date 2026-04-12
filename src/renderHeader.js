@@ -2,6 +2,7 @@
 import { createHeader } from "./components/header.js";
 import { AppManager } from "./state.js";
 import { renderUI } from "./renderUI.js"; 
+import { showToast } from "./components/toast.js";
 
 export function renderHeader(project) {
   const mainEl = document.querySelector("main");
@@ -10,6 +11,7 @@ export function renderHeader(project) {
   const deleteHandler = (id) => {
     AppManager.deleteProjectfromLibrary(id);
     const library = AppManager.getProjectLibrary();
+    showToast("Project deleted")
     // After delete, default to the first project (Inbox)
     renderUI(library[0]); 
   };
