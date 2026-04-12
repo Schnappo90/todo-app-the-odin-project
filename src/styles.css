@@ -363,17 +363,12 @@ aside {
     padding: 0.35rem 0.5rem;
     margin-bottom: 2px;
     line-height: initial;
-    font-weight: 600;
 }
 
 .td-project-delete-btn {
     /* background-color: rgb(255, 223, 223); */
     color: rgb(131, 0, 0);
     fill: rgb(131, 0, 0);
-}
-
-.td-project-add-task-btn {
-    color: gray;
 }
 
 /* ======MAIN DISPLAY======== */
@@ -631,6 +626,10 @@ input[type="checkbox"] {
     max-width: 20px;
 }
 
+
+.today {
+    color: green;
+}
 .close,
 .urgent {
     color: rgb(124, 0, 0);
@@ -642,7 +641,7 @@ input[type="checkbox"] {
 
 .delete-modal {
   padding: 2rem;
-  border-radius: 5px;
+  border-radius: 15px;
   position: absolute;
   z-index: 4;
   background-color: white;
@@ -651,11 +650,23 @@ input[type="checkbox"] {
   transform: translateX(-50%);
 }
 
+.msg-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;    
+}
+
+.msg-group svg {
+    height: 70px;
+    width: 70px;
+    fill: rgb(255, 71, 71);
+}
+
 .delete-body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .delete-modal span {
@@ -678,4 +689,5 @@ input[type="checkbox"] {
 
 .delete-btn-group .delete-btn {
     background-color: rgb(255, 217, 223);
+    color: rgb(114, 0, 0);
 }

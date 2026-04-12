@@ -1,11 +1,10 @@
 //header.js
 
-export function createHeader(project, { onDelete }) {
-
+export function createHeader(project, { onDelete, onClick }) {
   const headerEl = document.createElement("header");
   headerEl.classList.add("td-main-header");
-  
-    // ===== CONTAINER =====
+
+  // ===== CONTAINER =====
   const container = document.createElement("div");
   container.classList.add("td-main-container");
 
@@ -15,6 +14,9 @@ export function createHeader(project, { onDelete }) {
   title.textContent = project.title;
 
   // Meta (tasks + completed)
+  if(project.taskArray.length > 0){
+    
+  }
   const meta = document.createElement("div");
   meta.classList.add("td-main-meta");
 
@@ -23,7 +25,11 @@ export function createHeader(project, { onDelete }) {
     ? project.taskArray.filter((task) => task.isCompleted).length
     : 0;
 
-  meta.textContent = `${totalTasks} tasks · ${completedTasks} completed`;
+  if(totalTasks === 0 && completedTasks === 0) {
+    meta.textContent = "‎";
+  } else {
+    meta.textContent = `${totalTasks} tasks · ${completedTasks} completed`;
+  }
 
   // ===== TABS =====
   const tabs = document.createElement("ul");
@@ -34,7 +40,7 @@ export function createHeader(project, { onDelete }) {
 
     const button = document.createElement("button");
     button.classList.add("td-tab");
-    button.classList.add(type)
+    button.classList.add(type);
     button.textContent = label;
     button.setAttribute("aria-label", ariaLabel);
 
@@ -63,25 +69,27 @@ export function createHeader(project, { onDelete }) {
   container.append(title, meta, tabs);
 
   // ===== Add Task BUTTON =====
-  const actionBtnGroup = document.createElement('div');
-  actionBtnGroup.classList.add('td-project-action-btn-group');
+  const actionBtnGroup = document.createElement("div");
+  actionBtnGroup.classList.add("td-project-action-btn-group");
 
   const addTaskBtn = document.createElement("button");
   addTaskBtn.classList.add("td-project-add-task-btn", "td-project-btn");
   addTaskBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>plus</title><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" /></svg> Add Task`;
 
-  addTaskBtn.addEventListener("click", () => {
-    // onDelete(project.id);
-  });
   // ===== DELETE BUTTON =====
-  const deleteBtn = document.createElement("button");
-  deleteBtn.classList.add("td-project-delete-btn", "td-project-btn");
-  deleteBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>delete</title><path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" /></svg> Delete`;
+  if (project.id !== "inbox-01") {
+    const deleteBtn = document.createElement("button");
+    deleteBtn.classList.add("td-project-delete-btn", "td-project-btn");
+    deleteBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>delete</title><path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" /></svg> Delete`;
 
-  deleteBtn.addEventListener("click", () => {
-    // onDelete(project.id);
-  });
-  actionBtnGroup.append(addTaskBtn, deleteBtn)
+    deleteBtn.addEventListener("click", () => {
+      onClick(project, onDelete);
+      // onDelete(project.id);
+    });
+    actionBtnGroup.append(deleteBtn);
+  }
+
+  actionBtnGroup.prepend(addTaskBtn);
   container.append(title, meta, tabs);
   headerEl.append(container, actionBtnGroup);
 

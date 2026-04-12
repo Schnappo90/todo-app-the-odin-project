@@ -59,7 +59,8 @@ export function createTaskElement(task, taskID, projectID) {
   if (task.dueDate) {
   const due = document.createElement("span");
   due.classList.add("td-due");
-  if (!task.isCompleted && daysUntilDue <= 0) due.classList.add("urgent");
+  if (!task.isCompleted && daysUntilDue === 0) due.classList.add("today");
+  if (!task.isCompleted && daysUntilDue < 0) due.classList.add("urgent");
   if (!task.isCompleted && daysUntilDue < 0) {
     due.textContent = Math.abs(daysUntilDue) === 1
       ? `Due ${formattedDate}`

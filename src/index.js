@@ -14,24 +14,12 @@ import { createTaskForm } from "./components/form.js";
 import { showToast } from "./components/toast.js";
 import { createEditTaskForm } from "./components/editForm.js";
 import { deleteModal } from "./components/deleteModal.js";
+import { saveView } from "./UiView.js";
+import { fetchSavedView } from "./UiView.js";
 
 const app = AppManager;
 app.checkInboxObjectCreation();
 
-const saveView = (project) => {
-  localStorage.setItem("lastSelectedView", JSON.stringify(project));
-};
-
-const fetchSavedView = () => {
-  const view = localStorage.getItem("lastSelectedView");
-  if (!view) return null;
-
-  try {
-    return JSON.parse(view);
-  } catch (error) {
-    return null;
-  }
-};
 let lastTabSelected;
 
 const savedView = fetchSavedView();
@@ -45,9 +33,38 @@ const mainEl = document.querySelector("main");
 const header = createHeader(currentView, {
   onDelete: (id) => {
     app.deleteProjectfromLibrary(id);
-    renderUI(id);
+    const library = app.getProjectLibrary()
+    currentView = library[0]
+    renderUI(currentView);
+    saveView(currentView);
     showToast("Task deleted");
   },
+  onClick: (project, deleteFunction) => {
+    const container = document.querySelector('.container');
+    const deleteOverlay = document.querySelector('.delete-overlay');
+    const modal = deleteModal(project)
+    container.append(modal);
+    deleteOverlay.classList.add("active");
+
+    function handleClick(e) {
+      //handle the click on the delete modal.
+      if(e.target.closest('.cancel-btn') || e.target.closest('.delete-overlay')) {
+        if(modal){
+          modal.remove();
+          deleteOverlay.classList.remove('active');
+          document.removeEventListener("click", handleClick);
+        }
+      }
+      if(e.target.closest('.delete-btn')) {
+        modal.remove();
+        deleteOverlay.classList.remove('active');
+        deleteFunction(project.id);
+        document.removeEventListener("click", handleClick);
+      }
+    }
+    
+    document.addEventListener("click", handleClick)
+  }
 });
 
 mainEl.prepend(header);
@@ -86,6 +103,7 @@ mainEl.addEventListener("click", (e) => {
   const overlayActive = document.querySelector(".overlay");
   overlayActive.addEventListener("click", () => {
     formEl.classList.remove("active");
+    formEl.remove();
     overlay.classList.remove("active");
   });
 });
@@ -131,6 +149,7 @@ document.addEventListener("submit", (e) => {
     app.addTaskToProject(targetProjectId, newTask);
 
     form.reset();
+    form.remove();
     renderUI(app.getProject(targetProjectId)); // Re-render the project the task was added to
     onFormSubmit(); // Close the modal
     showToast("Task added");
@@ -139,6 +158,7 @@ document.addEventListener("submit", (e) => {
   if (e.target.id === "edit-todo-form") {
     e.preventDefault();
     const form = e.target;
+    const formContainer = document.querySelector('.form-container');
     const projectSelect = document.getElementById('project');
     const selectedOption = projectSelect.options[projectSelect.selectedIndex];
     const selectedProjectId = selectedOption.dataset.id;
@@ -167,7 +187,9 @@ document.addEventListener("submit", (e) => {
       app.transferTask(projectId, taskId, selectedProjectId);
     }
     renderUI(app.getProject(projectId)); // Re-render the project the task was added to
-    onFormSubmit(); // Close the modal
+    onFormSubmit();
+    form.remove(); // Close the modal
+    formContainer.remove();
     showToast("Task updated");
   }
 });
@@ -307,6 +329,5 @@ container.addEventListener("click", (e) => {
     renderTasks(currentView);
   }
 });
-
 
 // container.append(deleteModal())
