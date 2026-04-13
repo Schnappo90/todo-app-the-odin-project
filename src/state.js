@@ -141,6 +141,20 @@ export const AppManager = (() => {
     saveToLocal(projectLibrary);
   };
 
+  const editProject = (projectID, newObj) => {
+
+    const targetProject = projectLibrary.find(
+      (project) => projectID === project.id,
+    );
+    if (!targetProject) return console.warn("No project found");
+
+    targetProject = {
+      ...newObj,
+    };
+
+    saveToLocal(projectLibrary);
+  }
+
   const changeCompletedStatus = (taskID, projectID, status) => {
     const targetProject = projectLibrary.find(
       (project) => projectID === project.id,

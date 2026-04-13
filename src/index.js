@@ -16,11 +16,11 @@ import { createEditTaskForm } from "./components/editForm.js";
 import { deleteModal } from "./components/deleteModal.js";
 import { saveView } from "./UiView.js";
 import { fetchSavedView } from "./UiView.js";
+import { saveFilter } from "./UiView.js";
+import { fetchFilteredView } from "./UiView.js";
 
 const app = AppManager;
 app.checkInboxObjectCreation();
-
-let lastTabSelected;
 
 const savedView = fetchSavedView();
 let currentView = savedView
@@ -33,62 +33,64 @@ const mainEl = document.querySelector("main");
 const header = createHeader(currentView, {
   onDelete: (id) => {
     app.deleteProjectfromLibrary(id);
-    const library = app.getProjectLibrary()
-    currentView = library[0]
+    const library = app.getProjectLibrary();
+    currentView = library[0];
     renderUI(currentView);
     saveView(currentView);
     showToast("Task deleted");
   },
   onClick: (project, deleteFunction) => {
-    const container = document.querySelector('.container');
-    const deleteOverlay = document.querySelector('.delete-overlay');
-    const modal = deleteModal(project)
+    const container = document.querySelector(".container");
+    const deleteOverlay = document.querySelector(".delete-overlay");
+    const modal = deleteModal(project);
     container.append(modal);
     deleteOverlay.classList.add("active");
 
     function handleClick(e) {
       //handle the click on the delete modal.
-      if(e.target.closest('.cancel-btn') || e.target.closest('.delete-overlay')) {
-        if(modal){
+      if (
+        e.target.closest(".cancel-btn") ||
+        e.target.closest(".delete-overlay")
+      ) {
+        if (modal) {
           modal.remove();
-          deleteOverlay.classList.remove('active');
+          deleteOverlay.classList.remove("active");
           document.removeEventListener("click", handleClick);
         }
       }
-      if(e.target.closest('.delete-btn')) {
+      if (e.target.closest(".delete-btn")) {
         modal.remove();
-        deleteOverlay.classList.remove('active');
+        deleteOverlay.classList.remove("active");
         deleteFunction(project.id);
         document.removeEventListener("click", handleClick);
       }
     }
-    
-    document.addEventListener("click", handleClick)
-  }
+
+    document.addEventListener("click", handleClick);
+  },
 });
 
 mainEl.prepend(header);
 
 mainEl.addEventListener("click", (e) => {
-  const filterAll = e.target.closest(".all-filter");
-  if (filterAll) {
-    console.log(currentView.taskArray);
-    renderTasks(currentView);
-    lastTabSelected = "all-filter";
-  }
-
   const filterActive = e.target.closest(".active-filter");
   if (filterActive) {
     const filteredData = filterActiveTasks(currentView);
     renderTasks(filteredData);
-    lastTabSelected = "active-filter";
+    saveFilter("active");
   }
 
   const filterCompleted = e.target.closest(".completed-filter");
   if (filterCompleted) {
     const filteredData = filterCompletedTasksV2(currentView);
     renderTasks(filteredData);
-    lastTabSelected = "completed-filter";
+    saveFilter("completed");
+  }
+
+  const filterAll = e.target.closest(".all-filter");
+  if (filterAll) {
+    renderTasks(currentView);
+    saveFilter("all");
   }
 
   const openTaskForm = e.target.closest(".td-project-add-task-btn");
@@ -123,9 +125,20 @@ function onFormSubmit() {
 // ======== Initialise Tasks Element ========
 
 renderTasks(currentView);
+const savedFilter = fetchFilteredView();
 
+if (savedFilter === "active") {
+  renderTasks(filterActiveTasks(currentView));
+  document.querySelector(".active-filter")?.classList.add("active");
+  document.querySelector(".all-filter")?.classList.remove("active");
+} else if (savedFilter === "completed") {
+  renderTasks(filterCompletedTasksV2(currentView));
+  document.querySelector(".completed-filter")?.classList.add("active");
+  document.querySelector(".all-filter")?.classList.remove("active");
+} else {
+  renderTasks(currentView);
+}
 // ======== Form Element ========
-
 
 document.addEventListener("submit", (e) => {
   if (e.target.id === "todo-form") {
@@ -158,32 +171,29 @@ document.addEventListener("submit", (e) => {
   if (e.target.id === "edit-todo-form") {
     e.preventDefault();
     const form = e.target;
-    const formContainer = document.querySelector('.form-container');
-    const projectSelect = document.getElementById('project');
+    const formContainer = document.querySelector(".form-container");
+    const projectSelect = document.getElementById("project");
     const selectedOption = projectSelect.options[projectSelect.selectedIndex];
     const selectedProjectId = selectedOption.dataset.id;
-
 
     const projectId = e.target.dataset.projectid;
     const taskId = e.target.dataset.taskid;
 
-    const data = new FormData(form)
-    
+    const data = new FormData(form);
+
     const newObj = {
       title: data.get("title"),
-      description: data.get('description'),
+      description: data.get("description"),
       notes: data.get("notes"),
       dueDate: data.get("dueDate"),
       priority: data.get("priority"),
-    }
+    };
 
-    console.log("project choice: ", selectedOption)
-    console.log("project choice: ", selectedProjectId)
-
-
+    console.log("project choice: ", selectedOption);
+    console.log("project choice: ", selectedProjectId);
 
     app.editTask(projectId, taskId, newObj);
-    if(selectedProjectId !== projectId) {
+    if (selectedProjectId !== projectId) {
       app.transferTask(projectId, taskId, selectedProjectId);
     }
     renderUI(app.getProject(projectId)); // Re-render the project the task was added to
@@ -207,33 +217,49 @@ document.addEventListener("click", (e) => {
       console.log(app.getProject(projectid));
       app.changeCompletedStatus(taskid, projectid, checkbox.checked);
       // Optional: If you want immediate visual feedback without a full UI refresh:
-      renderUI(app.getProject(projectid));
+      
+      setTimeout(() => {
+              renderUI(app.getProject(projectid));
+
+      const savedFilter = fetchFilteredView();
+
+      if (savedFilter === "active") {
+        renderTasks(filterActiveTasks(currentView));
+        document.querySelector(".active-filter")?.classList.add("active");
+        document.querySelector(".all-filter")?.classList.remove("active");
+      } else if (savedFilter === "completed") {
+        renderTasks(filterCompletedTasksV2(currentView));
+        document.querySelector(".completed-filter")?.classList.add("active");
+        document.querySelector(".all-filter")?.classList.remove("active");
+      } else {
+        renderTasks(currentView);
+      }
+      }, 250);
+
     }
     return;
   }
 
-// ======DELETE PROJECT BUTTON======
+  // ======DELETE PROJECT BUTTON======
 
-const projectDelete = e.target.closest('.td-project-delete-btn');
-if(projectDelete) {
-  
-}
+  const projectDelete = e.target.closest(".td-project-delete-btn");
+  if (projectDelete) {
+  }
 
-//===== Add Project Button =====
-    const addProjectBtn = e.target.closest('.td-open-project-form');
-  if(addProjectBtn) {
-    const form = document.querySelector('.td-project-form');
-    const input = document.querySelector('#project-name');
-    form.classList.toggle('hidden');
+  //===== Add Project Button =====
+  const addProjectBtn = e.target.closest(".td-open-project-form");
+  if (addProjectBtn) {
+    const form = document.querySelector(".td-project-form");
+    const input = document.querySelector("#project-name");
+    form.classList.toggle("hidden");
     input.focus();
-    if(form.classList.contains('hidden')) {
+    if (form.classList.contains("hidden")) {
       addProjectBtn.textContent = "+ New project";
-      addProjectBtn.classList.remove('close');
+      addProjectBtn.classList.remove("close");
     } else {
       addProjectBtn.textContent = "- Close";
-      addProjectBtn.classList.add('close');
+      addProjectBtn.classList.add("close");
     }
-
   }
 
   // 2. Handle Task Container clicks (Delete, Expand)
@@ -250,17 +276,21 @@ if(projectDelete) {
 
   // EDIT
   if (e.target.closest(".edit-btn")) {
-    const projectID = e.target.closest('.td-task').dataset.projectid;
-    const taskID = e.target.closest('.td-task').dataset.taskid;
-    const overlay = document.querySelector('.overlay');
-    const appContainer = document.querySelector('.container');
-    
-    const existingForm = document.querySelector('.form-container')
-    if(existingForm){
+    const projectID = e.target.closest(".td-task").dataset.projectid;
+    const taskID = e.target.closest(".td-task").dataset.taskid;
+    const overlay = document.querySelector(".overlay");
+    const appContainer = document.querySelector(".container");
+
+    const existingForm = document.querySelector(".form-container");
+    if (existingForm) {
       existingForm.remove();
     }
 
-    const editForm = createEditTaskForm(app.getProjectLibrary(),projectID, app.getTask(taskID, projectID));
+    const editForm = createEditTaskForm(
+      app.getProjectLibrary(),
+      projectID,
+      app.getTask(taskID, projectID),
+    );
     editForm.classList.add("active");
     overlay.classList.add("active");
     appContainer.append(editForm);
@@ -268,14 +298,14 @@ if(projectDelete) {
     return;
   }
 
-    const overlayActive = document.querySelector(".overlay");
-      overlayActive.addEventListener("click", () => {
-        const formEl = document.querySelector('.form-container.active');
-        if(formEl){
-          formEl.classList.remove('active');
-          formEl.remove();
-        }
-      overlayActive.classList.remove("active");
+  const overlayActive = document.querySelector(".overlay");
+  overlayActive.addEventListener("click", () => {
+    const formEl = document.querySelector(".form-container.active");
+    if (formEl) {
+      formEl.classList.remove("active");
+      formEl.remove();
+    }
+    overlayActive.classList.remove("active");
   });
 
   // TOGGLE EXPAND (only if not clicking a button/checkbox)

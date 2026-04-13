@@ -12,3 +12,18 @@ export const fetchSavedView = () => {
     return null;
   }
 };
+
+export const saveFilter = (filter) => {
+  localStorage.setItem("lastSelectedFilter", filter);
+};
+
+export const fetchFilteredView = () => {
+  const view = localStorage.getItem("lastSelectedFilter");
+  if (!view) return null;
+
+  try {
+    return view;
+  } catch (error) {
+    return null;
+  }
+};
