@@ -3,16 +3,35 @@
 export function createHeader(project, { onDelete, onClick }) {
   const headerEl = document.createElement("header");
   headerEl.classList.add("td-main-header");
+  headerEl.dataset.id = project.id;
 
   // ===== CONTAINER =====
   const container = document.createElement("div");
   container.classList.add("td-main-container");
 
   // Title
+const titleContainer = document.createElement("div");
+titleContainer.classList.add('td-main-title-container');
+titleContainer.classList.add('hidden');
+
+const projectEditForm = document.createElement('form');
+projectEditForm.classList.add('.td-project-edit-form');
+projectEditForm.dataset.id = project.id;
+
+const textInput = document.createElement('input');
+textInput.type = "text";
+textInput.value = project.title;
+textInput.name = "name";
+textInput.id = "name";
+
+projectEditForm.append(textInput);
+titleContainer.append(projectEditForm);
+
   const title = document.createElement("h1");
   title.classList.add("td-main-title");
   title.textContent = project.title;
 
+  titleContainer.append(title);
   // Meta (tasks + completed)
   if(project.taskArray.length > 0){
     
@@ -27,6 +46,8 @@ export function createHeader(project, { onDelete, onClick }) {
 
   if(totalTasks === 0 && completedTasks === 0) {
     meta.textContent = "‎";
+  } else if(totalTasks === 1) {
+    meta.textContent = `${totalTasks} task · ${completedTasks} completed`;
   } else {
     meta.textContent = `${totalTasks} tasks · ${completedTasks} completed`;
   }
@@ -66,7 +87,7 @@ export function createHeader(project, { onDelete, onClick }) {
   );
 
   // Assemble container
-  container.append(title, meta, tabs);
+  container.append(titleContainer, meta, tabs);
 
   // ===== Add Task BUTTON =====
   const actionBtnGroup = document.createElement("div");

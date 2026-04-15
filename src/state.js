@@ -141,16 +141,24 @@ export const AppManager = (() => {
     saveToLocal(projectLibrary);
   };
 
-  const editProject = (projectID, newObj) => {
+  const editProject = (projectID, newValue) => {
 
     const targetProject = projectLibrary.find(
       (project) => projectID === project.id,
     );
     if (!targetProject) return console.warn("No project found");
 
-    targetProject = {
-      ...newObj,
-    };
+    const index = projectLibrary.findIndex(project => projectID === project.id)
+
+
+    projectLibrary[index] = {
+      ...targetProject,
+      title: newValue,
+    }
+
+    // targetProject = {
+    //   ...newObj,
+    // };
 
     saveToLocal(projectLibrary);
   }
@@ -210,6 +218,7 @@ export const AppManager = (() => {
     addTaskToProject,
     deleteTask,
     editTask,
+    editProject,
     changeCompletedStatus,
     transferTask,
   };

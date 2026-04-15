@@ -310,8 +310,28 @@ aside {
     background-color: white; */
 }
 
+.td-main-title-container {
+    /* display: none; */
+    gap: 0.5rem;
+}
+
+.td-main-btn-group {
+    display: flex;
+    gap: 0.25rem
+}
+
+#name {
+    border: none;
+    min-width: min-content;
+}
 
 .td-main-header h1 {
+    cursor: pointer;
+}
+
+.td-main-header h1,
+#name
+ {
     font-size: 1.25rem;
     font-family: var(--ff-heading);
     font-weight: 400;

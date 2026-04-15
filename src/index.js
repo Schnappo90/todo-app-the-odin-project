@@ -240,6 +240,17 @@ document.addEventListener("click", (e) => {
     return;
   }
 
+  // ==== H1 - EDIT TITLE ======
+
+  const h1 = e.target.closest(".td-main-title");
+  if(h1) {
+    const container = document.querySelector('.td-main-title-container');
+    const projID = h1.closest('.td-main-header').dataset.id;
+    if(projID === 'inbox-01') return;
+
+    enableInlineEdit(container, projID, AppManager.editProject);
+  }
+
   // ======DELETE PROJECT BUTTON======
 
   const projectDelete = e.target.closest(".td-project-delete-btn");
@@ -360,4 +371,31 @@ container.addEventListener("click", (e) => {
   }
 });
 
-// container.append(deleteModal())
+
+function enableInlineEdit(wrapper, projectID, editTitleFunc) {
+  const title = document.querySelector('.td-main-title');
+  const input = wrapper.querySelector('#name');
+
+  title.classList.add('hidden');
+  wrapper.classList.remove('hidden');
+  input.focus();
+
+  function commit() {
+    const newValue = input.value.trim() || title.textContent; // fallback if empty
+    title.textContent = newValue;
+    input.value = newValue;
+    wrapper.classList.add('hidden');
+    title.classList.remove('hidden');
+    editTitleFunc(projectID, newValue);
+    renderMenu(currentView.id); 
+  }
+
+  input.addEventListener('blur', commit, { once: true });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') input.blur(); // triggers blur → commit
+    if (e.key === 'Escape') {
+      input.value = title.textContent; // discard changes
+      input.blur();
+    }
+  }, { once: true });
+}
