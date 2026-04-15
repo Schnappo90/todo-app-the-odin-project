@@ -282,6 +282,7 @@ document.addEventListener("click", (e) => {
   if (deleteBtn) {
     app.deleteTask(taskEl.dataset.taskid, taskEl.dataset.projectid);
     taskEl.remove();
+    renderUI(currentView)
     return;
   }
 
